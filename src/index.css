@@ -21,6 +21,10 @@
   font-family: 'Vazirmatn', sans-serif;
 }
 
+.font-arabic {
+  font-family: 'IBM Plex Sans Arabic', 'Vazirmatn', sans-serif;
+}
+
 /* Vertical text styling for edge buttons */
 .vertical-text-start {
   writing-mode: vertical-rl;
@@ -31,9 +35,9 @@
   writing-mode: vertical-rl;
 }
 
-/* Custom transition timing curve requested */
+/* Custom transition timing curve for silky editorial glides */
 .cubic-transition {
-  transition-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Custom scrollbars for modal detail views */

@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowLeft,
   Phone,
+  Mail,
   MessageSquare,
   Layers,
   Sun,
@@ -24,9 +25,14 @@ import {
   comparisonMatrix,
   salonFaq,
   SalonPlan,
-  PlanModule
+  LocalizedSalonText,
+  MatrixCellValue,
+  resolveMatrixCell
 } from '../data/salonPlans';
 import { Lang } from '../types';
+import { getLangFontClass, isRtlLang } from '../utils/routing';
+import { buildWhatsAppUrl } from '../utils/preloader';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface SalonPricingPageProps {
   lang: Lang;
@@ -43,7 +49,10 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
   toggleTheme,
   onNavigateHome
 }) => {
-  const isRtl = lang === 'fa';
+  const isRtl = isRtlLang(lang);
+  const isFa = lang === 'fa';
+  const isArabicEdition = lang === 'ar';
+  const fontClass = getLangFontClass(lang);
   const t = salonPlansContent[lang];
 
   // Billing cycle state
@@ -72,10 +81,14 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
   // Toast feedback state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // ROI Calculator states
+  // ROI Calculator states (separate currency states so switching FA/EN stays accurate)
   const [dailyClients, setDailyClients] = useState<number>(30);
-  const [avgTicket, setAvgTicket] = useState<number>(850000); // 850,000 Tomans
+  const [avgTicketIrr, setAvgTicketIrr] = useState<number>(850000); // 850,000 Tomans
+  const [avgTicketUsd, setAvgTicketUsd] = useState<number>(15); // $15 USD
   const [noShowRate, setNoShowRate] = useState<number>(15); // 15%
+
+  const avgTicket = isFa ? avgTicketIrr : avgTicketUsd;
+  const setAvgTicket = isFa ? setAvgTicketIrr : setAvgTicketUsd;
 
   // ROI calculation formulas:
   // Monthly appointments = dailyClients * 30
@@ -84,11 +97,11 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
   const monthlyAppointments = dailyClients * 30;
   const monthlyNoShows = Math.round(monthlyAppointments * (noShowRate / 100));
   const recoveredClientsPerMonth = Math.round(monthlyNoShows * 0.65);
-  const recoveredRevenueTomans = recoveredClientsPerMonth * avgTicket;
+  const recoveredRevenue = recoveredClientsPerMonth * avgTicket;
   const savedSecretaryHoursPerMonth = Math.round((dailyClients * 30 * 4) / 60);
 
   const formatNumber = (num: number) => {
-    return isRtl ? num.toLocaleString('fa-IR') : num.toLocaleString('en-US');
+    return isFa ? num.toLocaleString('fa-IR') : num.toLocaleString('en-US');
   };
 
   const handleToggleModuleAccordion = (planId: string) => {
@@ -124,7 +137,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
 
   // Categories in comparison matrix
   const categories = useMemo(() => {
-    const list: { fa: string; en: string }[] = [];
+    const list: LocalizedSalonText[] = [];
     const seen = new Set<string>();
     comparisonMatrix.forEach(row => {
       const key = row.category.en;
@@ -144,9 +157,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`min-h-screen w-full bg-[#f4f4f4] dark:bg-[#09090b] text-black dark:text-white transition-colors duration-300 overflow-x-hidden pb-20 lg:pb-0 ${
-        isRtl ? 'font-vazirmatn' : 'font-montserrat'
-      }`}
+      className={`min-h-screen w-full bg-[#f4f4f4] dark:bg-[#09090b] text-black dark:text-white transition-colors duration-300 overflow-x-hidden pb-20 lg:pb-0 ${fontClass}`}
     >
       {/* Toast Notification */}
       <AnimatePresence>
@@ -178,7 +189,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
             <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-black/40 dark:text-white/40">
               <span>/</span>
               <span className="text-black/80 dark:text-white/80 font-semibold truncate max-w-[200px] md:max-w-none">
-                {isRtl ? 'راهکار جامع سالن‌های زیبایی' : 'Beauty Salon Solution'}
+                {t.breadcrumbLabel}
               </span>
             </div>
           </div>
@@ -189,7 +200,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
             <button
               onClick={handleShareLink}
               className="p-2 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
-              title={isRtl ? 'کپی لینک صفحه' : 'Share link'}
+              title={t.shareLinkTitle}
               aria-label="Share"
             >
               <Share2 size={17} />
@@ -204,13 +215,15 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
-            {/* Language Switcher */}
-            <button
-              onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
-              className="px-2 py-1 text-xs font-bold hover:opacity-70 transition-opacity focus:outline-none cursor-pointer border border-black/20 dark:border-white/20"
-            >
-              {lang === 'en' ? 'فا' : 'EN'}
-            </button>
+            {/* Language Switcher (hidden on standalone /ar edition) */}
+            {!isArabicEdition && (
+              <button
+                onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
+                className="px-2 py-1 text-xs font-bold hover:opacity-70 transition-opacity focus:outline-none cursor-pointer border border-black/20 dark:border-white/20"
+              >
+                {lang === 'en' ? 'فا' : 'EN'}
+              </button>
+            )}
 
             {/* Back to Home Button (Desktop) */}
             <button
@@ -226,7 +239,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               onClick={handleOpenGeneralInquiry}
               className="px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-85 active:scale-95 transition-all shadow-sm cursor-pointer shrink-0"
             >
-              {isRtl ? 'مشاوره رایگان' : 'Free Demo'}
+              {t.freeDemoCta}
             </button>
           </div>
         </div>
@@ -302,7 +315,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
           {/* Mobile Plan Selector Tabs (Visible only on mobile/tablet) */}
           <div className="lg:hidden mb-6">
             <div className="text-[11px] font-mono uppercase tracking-widest text-black/50 dark:text-white/50 mb-2 px-1">
-              {isRtl ? 'انتخاب پلن جهت بررسی:' : 'Select Plan to Inspect:'}
+              {t.mobileSelectPlanLabel}
             </div>
             <div className="grid grid-cols-3 gap-1 p-1 bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-center">
               <button
@@ -313,7 +326,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     : 'text-black/60 dark:text-white/60'
                 }`}
               >
-                {isRtl ? 'پلن ۱' : 'Plan 1'}
+                {t.mobilePlanTabs.starter}
               </button>
               <button
                 onClick={() => setActiveMobilePlan('professional')}
@@ -323,7 +336,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     : 'text-black/60 dark:text-white/60'
                 }`}
               >
-                <span>{isRtl ? 'پلن ۲ (پیشنهادی)' : 'Plan 2 (Pro)'}</span>
+                <span>{t.mobilePlanTabs.professional}</span>
               </button>
               <button
                 onClick={() => setActiveMobilePlan('premium')}
@@ -333,7 +346,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     : 'text-black/60 dark:text-white/60'
                 }`}
               >
-                {isRtl ? 'پلن ۳' : 'Plan 3'}
+                {t.mobilePlanTabs.premium}
               </button>
             </div>
           </div>
@@ -343,13 +356,18 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
             {salonPlans.map((plan) => {
               const isPopular = plan.isPopular;
               // Discounted monthly fee for annual billing (20% off)
+              const baseMonthlyFee = isFa ? plan.monthlyPrice.irr : plan.monthlyPrice.usd;
               const effectiveMonthlyFee =
                 billingCycle === 'yearly'
-                  ? Math.round(plan.monthlyPrice.irr * 0.8)
-                  : plan.monthlyPrice.irr;
-              const formattedEffectiveMonthly = isRtl
-                ? effectiveMonthlyFee.toLocaleString('fa-IR')
-                : effectiveMonthlyFee.toLocaleString('en-US');
+                  ? Math.round(baseMonthlyFee * 0.8)
+                  : baseMonthlyFee;
+              const formattedEffectiveMonthly = formatNumber(effectiveMonthlyFee);
+              const formattedSetupPrice =
+                lang === 'fa'
+                  ? plan.setupPrice.formattedFa
+                  : lang === 'ar'
+                    ? plan.setupPrice.formattedAr
+                    : plan.setupPrice.formattedEn;
 
               const isExpanded = !!expandedPlanModules[plan.id];
 
@@ -379,7 +397,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     <div className="flex items-baseline justify-between mb-3 border-b border-black/10 dark:border-white/10 pb-3">
                       <div>
                         <span className="font-mono text-[11px] font-bold text-black/50 dark:text-white/50 tracking-wider">
-                          {isRtl ? `پلن ۰${plan.number}` : `TIER 0${plan.number}`}
+                          {`${t.tierPrefix}${isFa ? plan.number.toLocaleString('fa-IR') : plan.number}`}
                         </span>
                         <h3 className="text-xl sm:text-2xl font-black tracking-tight mt-0.5">
                           {plan.name[lang]}
@@ -405,9 +423,9 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                         </div>
                         <div className="text-end">
                           <span className="text-lg sm:text-xl font-black font-mono tabular-nums">
-                            {plan.setupPrice[`formatted${isRtl ? 'Fa' : 'En'}` as keyof typeof plan.setupPrice]}
+                            {formattedSetupPrice}
                           </span>{' '}
-                          <span className="text-xs text-black/60 dark:text-white/60">{t.tomans}</span>
+                          <span className="text-xs text-black/60 dark:text-white/60">{t.currency}</span>
                         </div>
                       </div>
 
@@ -418,14 +436,14 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                             {t.monthlyFeeLabel}
                           </div>
                           <div className="text-[10px] text-black/45 dark:text-white/45">
-                            {billingCycle === 'yearly' ? (isRtl ? 'با ۲۰٪ تخفیف سالانه' : '20% off annual') : t.perMonth}
+                            {billingCycle === 'yearly' ? t.yearlyDiscountHint : t.perMonth}
                           </div>
                         </div>
                         <div className="text-end">
                           <span className="text-lg sm:text-xl font-black font-mono tabular-nums text-blue-600 dark:text-blue-400">
                             {formattedEffectiveMonthly}
                           </span>{' '}
-                          <span className="text-xs text-black/60 dark:text-white/60">{t.tomans}</span>
+                          <span className="text-xs text-black/60 dark:text-white/60">{t.currency}</span>
                         </div>
                       </div>
                     </div>
@@ -438,7 +456,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     {/* Key Highlights */}
                     <div className="space-y-2 mb-6">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-black/50 dark:text-white/50 mb-2">
-                        {isRtl ? 'امکانات و ارزش‌های کلیدی:' : 'Key Capabilities:'}
+                        {t.keyCapabilitiesLabel}
                       </div>
                       {plan.highlights.map((h, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs">
@@ -457,7 +475,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                       >
                         <span className="flex items-center gap-1.5">
                           <Layers size={14} />
-                          <span>{t.viewModules} ({plan.modules.length} {isRtl ? 'ماژول نرم‌افزاری' : 'modules'})</span>
+                          <span>{t.viewModules} ({formatNumber(plan.modules.length)} {t.modulesUnit})</span>
                         </span>
                         <ChevronDown
                           size={16}
@@ -530,9 +548,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               <span>{t.calculatorTitle}</span>
             </div>
             <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight mb-2 text-balance">
-              {isRtl
-                ? 'سامانه هوشمند در عمل چقدر به درآمد ماهانه سالن اضافه می‌کند؟'
-                : 'How Much Revenue Does This Automation Actually Recover?'}
+              {t.calculatorHeading}
             </h3>
             <p className="text-xs sm:text-sm text-black/70 dark:text-white/70 max-w-2xl mx-auto">
               {t.calculatorSubtitle}
@@ -542,41 +558,41 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
           {/* Quick Presets for Mobile & Desktop */}
           <div className="max-w-5xl mx-auto mb-6">
             <div className="text-[11px] font-mono text-black/50 dark:text-white/50 mb-2 text-center sm:text-start">
-              {isRtl ? 'انتخاب سریع حجم کاری سالن:' : 'Quick Salon Presets:'}
+              {t.calculatorPresetsLabel}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() => handleSetCalculatorPreset(15, 650000, 18)}
+                onClick={() => handleSetCalculatorPreset(15, isFa ? 650000 : 10, 18)}
                 className={`py-2 px-3 text-xs font-bold border transition-colors cursor-pointer text-center ${
                   dailyClients === 15
                     ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
                     : 'border-black/15 dark:border-white/15 hover:border-black/40'
                 }`}
               >
-                {isRtl ? 'سالن جمع‌وجور (۱۵ مشتری/روز)' : 'Boutique (15 clients/day)'}
+                {t.calculatorPresets.boutique}
               </button>
               <button
                 type="button"
-                onClick={() => handleSetCalculatorPreset(35, 950000, 15)}
+                onClick={() => handleSetCalculatorPreset(35, isFa ? 950000 : 15, 15)}
                 className={`py-2 px-3 text-xs font-bold border transition-colors cursor-pointer text-center ${
                   dailyClients === 35
                     ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
                     : 'border-black/15 dark:border-white/15 hover:border-black/40'
                 }`}
               >
-                {isRtl ? 'سالن شلوغ (۳۵ مشتری/روز)' : 'Busy Salon (35 clients/day)'}
+                {t.calculatorPresets.busy}
               </button>
               <button
                 type="button"
-                onClick={() => handleSetCalculatorPreset(60, 1400000, 12)}
+                onClick={() => handleSetCalculatorPreset(60, isFa ? 1400000 : 25, 12)}
                 className={`py-2 px-3 text-xs font-bold border transition-colors cursor-pointer text-center ${
                   dailyClients === 60
                     ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
                     : 'border-black/15 dark:border-white/15 hover:border-black/40'
                 }`}
               >
-                {isRtl ? 'کلینیک و سالن بزرگ (۶۰+ مشتری/روز)' : 'Large Clinic (60+ clients/day)'}
+                {t.calculatorPresets.clinic}
               </button>
             </div>
           </div>
@@ -589,22 +605,22 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                 <div className="flex justify-between items-center text-xs font-bold mb-2">
                   <span>{t.calculatorClientsPerDay}</span>
                   <span className="font-mono text-xs sm:text-sm font-black bg-black text-white dark:bg-white dark:text-black px-2 py-0.5 tabular-nums">
-                    {formatNumber(dailyClients)} {isRtl ? 'نفر' : 'clients'}
+                    {formatNumber(dailyClients)} {t.calculatorClientsUnit}
                   </span>
                 </div>
                 <input
                   type="range"
-                  min="50"
-                  max="200"
+                  min="10"
+                  max="120"
                   step="1"
                   value={dailyClients}
                   onChange={(e) => setDailyClients(Number(e.target.value))}
                   className="w-full accent-black dark:accent-white cursor-pointer h-2 bg-black/10 dark:bg-white/10"
                 />
                 <div className="flex justify-between text-[10px] text-black/40 dark:text-white/40 mt-1 font-mono">
-                  <span>50</span>
-                  <span>125</span>
-                  <span>200+</span>
+                  <span>10</span>
+                  <span>60</span>
+                  <span>120+</span>
                 </div>
               </div>
 
@@ -613,22 +629,22 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                 <div className="flex justify-between items-center text-xs font-bold mb-2">
                   <span>{t.calculatorAverageTicket}</span>
                   <span className="font-mono text-xs sm:text-sm font-black bg-black text-white dark:bg-white dark:text-black px-2 py-0.5 tabular-nums">
-                    {formatNumber(avgTicket)} {t.tomans}
+                    {formatNumber(avgTicket)} {t.currency}
                   </span>
                 </div>
                 <input
                   type="range"
-                  min="200000"
-                  max="3500000"
-                  step="50000"
+                  min={isFa ? 200000 : 5}
+                  max={isFa ? 3500000 : 60}
+                  step={isFa ? 50000 : 1}
                   value={avgTicket}
                   onChange={(e) => setAvgTicket(Number(e.target.value))}
                   className="w-full accent-black dark:accent-white cursor-pointer h-2 bg-black/10 dark:bg-white/10"
                 />
                 <div className="flex justify-between text-[10px] text-black/40 dark:text-white/40 mt-1 font-mono">
-                  <span>{isRtl ? '۲۰۰ هزار' : '200K'}</span>
-                  <span>{isRtl ? '۱.۵ میلیون' : '1.5M'}</span>
-                  <span>{isRtl ? '۳.۵ میلیون+' : '3.5M+'}</span>
+                  <span>{t.calculatorTicketTicks[0]}</span>
+                  <span>{t.calculatorTicketTicks[1]}</span>
+                  <span>{t.calculatorTicketTicks[2]}</span>
                 </div>
               </div>
 
@@ -650,9 +666,9 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                   className="w-full accent-red-600 cursor-pointer h-2 bg-black/10 dark:bg-white/10"
                 />
                 <div className="flex justify-between text-[10px] text-black/40 dark:text-white/40 mt-1 font-mono">
-                  <span>5% ({isRtl ? 'پایین' : 'low'})</span>
-                  <span>15% ({isRtl ? 'میانگین' : 'avg'})</span>
-                  <span>35% ({isRtl ? 'بالا' : 'high'})</span>
+                  <span>5% ({t.calculatorRateTicks[0]})</span>
+                  <span>15% ({t.calculatorRateTicks[1]})</span>
+                  <span>35% ({t.calculatorRateTicks[2]})</span>
                 </div>
               </div>
             </div>
@@ -665,14 +681,12 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                 </span>
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-3xl sm:text-4xl md:text-5xl font-mono font-black text-emerald-400 dark:text-emerald-600 tabular-nums">
-                    +{formatNumber(recoveredRevenueTomans)}
+                    +{formatNumber(recoveredRevenue)}
                   </span>
-                  <span className="text-xs font-bold">{t.tomans} / {t.perMonth}</span>
+                  <span className="text-xs font-bold">{t.currency} / {t.perMonth}</span>
                 </div>
                 <p className="text-xs text-white/80 dark:text-black/80 leading-relaxed">
-                  {isRtl
-                    ? `با نجات ماهانه حدود ${formatNumber(recoveredClientsPerMonth)} نوبت از کنسلی به واسطه ارسال ۲ مرحله پیامک هوشمند و پیش‌پرداخت بیعانه اینترنتی!`
-                    : `By rescuing approx ${formatNumber(recoveredClientsPerMonth)} missed appointments monthly through automated 2-step SMS & online deposits!`}
+                  {t.calculatorRecoveryTemplate.replace('{count}', formatNumber(recoveredClientsPerMonth))}
                 </p>
               </div>
 
@@ -682,18 +696,16 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     {t.calculatorSavedHours}
                   </div>
                   <div className="text-[11px] text-black/50 dark:text-white/50 mt-0.5">
-                    {isRtl ? 'عدم نیاز به هماهنگی تلفنی مکرر نوبت‌ها' : 'Eliminates redundant telephone scheduling'}
+                    {t.calculatorSavedHoursSubtitle}
                   </div>
                 </div>
                 <div className="text-xl sm:text-2xl font-mono font-black tabular-nums">
-                  ~{formatNumber(savedSecretaryHoursPerMonth)} {isRtl ? 'ساعت' : 'hrs'}
+                  ~{formatNumber(savedSecretaryHoursPerMonth)} {t.calculatorHoursUnit}
                 </div>
               </div>
 
               <div className="text-[11px] text-black/50 dark:text-white/50 text-start leading-relaxed px-1">
-                * {isRtl
-                  ? 'برآوردها بر پایه آمار میدانی سالن‌های زیبایی با سیستم پیامکی خودکار و بیعانه اینترنتی محاسبه شده است.'
-                  : 'Estimates based on beauty industry benchmarks implementing automated reminders and booking deposits.'}
+                * {t.calculatorFootnote}
               </div>
             </div>
           </div>
@@ -720,7 +732,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     : 'border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/40'
                 }`}
               >
-                {isRtl ? 'همه دسته‌بندی‌ها' : 'All Categories'}
+                {t.allCategoriesLabel}
               </button>
               {categories.map((cat, i) => (
                 <button
@@ -745,7 +757,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               <thead>
                 <tr className="border-b-2 border-black/20 dark:border-white/20 bg-black/[0.04] dark:bg-white/[0.04]">
                   <th className="p-4 sm:p-5 text-start font-bold uppercase tracking-wider text-black/60 dark:text-white/60 w-2/5">
-                    {isRtl ? 'ماژول و قابلیت' : 'Module & Capability'}
+                    {t.moduleCapabilityHeader}
                   </th>
                   <th className="p-4 sm:p-5 text-center font-bold uppercase tracking-wider text-black dark:text-white w-1/5">
                     {salonPlans[0].name[lang]}
@@ -760,7 +772,8 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               </thead>
               <tbody className="divide-y divide-black/10 dark:divide-white/10">
                 {filteredMatrix.map((row, idx) => {
-                  const renderCell = (val: boolean | string) => {
+                  const renderCell = (rawVal: MatrixCellValue) => {
+                    const val = resolveMatrixCell(rawVal, lang);
                     if (val === true) {
                       return <Check size={18} className="mx-auto text-emerald-600 dark:text-emerald-400" />;
                     }
@@ -802,7 +815,8 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
           {/* Mobile-First Comparison Cards (Visible only on mobile screens under md) */}
           <div className="md:hidden space-y-3">
             {filteredMatrix.map((row, idx) => {
-              const renderMobileBadge = (val: boolean | string) => {
+              const renderMobileBadge = (rawVal: MatrixCellValue) => {
+                const val = resolveMatrixCell(rawVal, lang);
                 if (val === true) {
                   return <Check size={16} className="text-emerald-600 dark:text-emerald-400 mx-auto" />;
                 }
@@ -829,19 +843,19 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                   <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-black/5 dark:border-white/5 text-center">
                     <div className="p-2 bg-black/[0.02] dark:bg-white/[0.02]">
                       <div className="text-[10px] text-black/50 dark:text-white/50 mb-1">
-                        {isRtl ? 'استارتر' : 'Starter'}
+                        {t.mobileMatrixShortNames.starter}
                       </div>
                       {renderMobileBadge(row.starter)}
                     </div>
                     <div className="p-2 bg-black/[0.05] dark:bg-white/[0.05] border border-black/10 dark:border-white/10">
                       <div className="text-[10px] font-bold text-black/80 dark:text-white/80 mb-1">
-                        {isRtl ? 'حرفه‌ای' : 'Pro'}
+                        {t.mobileMatrixShortNames.professional}
                       </div>
                       {renderMobileBadge(row.professional)}
                     </div>
                     <div className="p-2 bg-black/[0.02] dark:bg-white/[0.02]">
                       <div className="text-[10px] text-black/50 dark:text-white/50 mb-1">
-                        {isRtl ? 'اینترپرایز' : 'Total'}
+                        {t.mobileMatrixShortNames.premium}
                       </div>
                       {renderMobileBadge(row.premium)}
                     </div>
@@ -912,24 +926,43 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <a
-              href="tel:+989964222821"
-              className="w-full sm:w-auto px-6 py-3.5 bg-white text-black dark:bg-black dark:text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2"
-            >
-              <Phone size={16} />
-              <span>{t.callButton}</span>
-            </a>
-            <a
-              href={`sms:+989964222821?body=${encodeURIComponent(
-                isRtl
-                  ? 'سلام، مایل به دریافت مشاوره در خصوص راهکار سالن زیبایی هستم.'
-                  : 'Hello, I would like to inquire about the beauty salon solution.'
-              )}`}
-              className="w-full sm:w-auto px-6 py-3.5 border border-white dark:border-black text-white dark:text-black hover:bg-white/10 dark:hover:bg-black/10 active:scale-95 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-            >
-              <MessageSquare size={16} />
-              <span>{t.smsButton}</span>
-            </a>
+            {isArabicEdition ? (
+              <>
+                <a
+                  href={buildWhatsAppUrl('+447547643679', t.smsGeneralBody)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-white text-black dark:bg-black dark:text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2"
+                >
+                  <WhatsAppIcon size={16} />
+                  <span>{t.callButton}</span>
+                </a>
+                <a
+                  href={`mailto:vibia.studio@gmail.com?subject=${encodeURIComponent(t.mailtoGeneralSubject)}`}
+                  className="w-full sm:w-auto px-6 py-3.5 border border-white dark:border-black text-white dark:text-black hover:bg-white/10 dark:hover:bg-black/10 active:scale-95 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                >
+                  <Mail size={16} />
+                  <span>{t.smsButton}</span>
+                </a>
+              </>
+            ) : (
+              <>
+                <a
+                  href="tel:+989964222821"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-white text-black dark:bg-black dark:text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2"
+                >
+                  <Phone size={16} />
+                  <span>{t.callButton}</span>
+                </a>
+                <a
+                  href={`sms:+989964222821?body=${encodeURIComponent(t.smsGeneralBody)}`}
+                  className="w-full sm:w-auto px-6 py-3.5 border border-white dark:border-black text-white dark:text-black hover:bg-white/10 dark:hover:bg-black/10 active:scale-95 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                >
+                  <MessageSquare size={16} />
+                  <span>{t.smsButton}</span>
+                </a>
+              </>
+            )}
           </div>
         </section>
       </main>
@@ -940,7 +973,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
           <div className="flex items-center gap-3">
             <span className="font-black text-black dark:text-white tracking-tighter uppercase">VIBIA</span>
             <span>·</span>
-            <span>{isRtl ? 'راهکار جامع دیجیتال سالن‌های زیبایی' : 'Beauty Salon Operating System'}</span>
+            <span>{t.footerSubtitle}</span>
           </div>
 
           <div className="flex items-center gap-4">
@@ -960,26 +993,39 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
       <div className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-black/10 dark:border-white/10 px-4 py-2.5 flex items-center justify-between gap-3 shadow-2xl">
         <div className="flex flex-col text-start">
           <span className="text-[10px] text-black/50 dark:text-white/50 uppercase tracking-widest font-mono">
-            {isRtl ? 'مشاوره اختصاصی سالن' : 'Salon Consultation'}
+            {t.mobileStickyKicker}
           </span>
-          <span className="text-xs font-black font-mono">۰۹۹۶۴۲۲۲۸۲۱</span>
+          <span dir="ltr" className="text-xs font-black font-mono">{t.mobileStickyPhone}</span>
         </div>
         <div className="flex items-center gap-2">
-          <a
-            href="tel:+989964222821"
-            className="h-10 px-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shadow-sm"
-            aria-label="Direct Phone Call"
-          >
-            <Phone size={14} />
-            <span>{isRtl ? 'تماس' : 'Call'}</span>
-          </a>
+          {isArabicEdition ? (
+            <a
+              href={buildWhatsAppUrl('+447547643679', t.smsGeneralBody)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shadow-sm"
+              aria-label="WhatsApp"
+            >
+              <WhatsAppIcon size={15} />
+              <span>{t.mobileStickyCall}</span>
+            </a>
+          ) : (
+            <a
+              href="tel:+989964222821"
+              className="h-10 px-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shadow-sm"
+              aria-label="Direct Phone Call"
+            >
+              <Phone size={14} />
+              <span>{t.mobileStickyCall}</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={handleOpenGeneralInquiry}
             className="h-10 px-3.5 border border-black/30 dark:border-white/30 text-black dark:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-all cursor-pointer"
           >
             <MessageSquare size={14} />
-            <span>{isRtl ? 'پیامک' : 'SMS'}</span>
+            <span>{t.mobileStickySms}</span>
           </button>
         </div>
       </div>
@@ -988,6 +1034,8 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
       <AnimatePresence>
         {isModalOpen && (
           <div
+            role="dialog"
+            aria-modal="true"
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
             onClick={() => setIsModalOpen(false)}
           >
@@ -1008,67 +1056,105 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               </button>
 
               <div className="text-[11px] uppercase font-mono tracking-widest text-black/50 dark:text-white/50 mb-1">
-                {isRtl ? 'مشاوره و ارتباط مستقیم' : 'Direct Consultation'}
+                {t.modalKicker}
               </div>
 
               <h3 className="text-xl sm:text-2xl font-black mb-3">
                 {selectedPlanForInquiry
-                  ? (isRtl ? `مشاوره: ${selectedPlanForInquiry.name.fa}` : `Inquiry: ${selectedPlanForInquiry.name.en}`)
-                  : (isRtl ? 'دریافت مشاوره رایگان سالن زیبایی' : 'Free Salon Solution Consultation')}
+                  ? `${t.modalTitlePlanPrefix} ${selectedPlanForInquiry.name[lang]}`
+                  : t.modalTitleGeneral}
               </h3>
 
               {/* Informative message - NO DEFAULT FORM */}
               <p className="text-xs sm:text-sm text-black/75 dark:text-white/75 mb-6 leading-relaxed">
-                {isRtl
-                  ? 'جهت هماهنگی جلسه دمو، مشاوره فنی و انتخاب مناسب‌ترین راهکار برای سالن زیبایی خود، می‌توانید مستقیماً تماس بگیرید یا پیامک ارسال نمایید:'
-                  : 'To schedule a live walkthrough, get technical guidance, or discuss custom requirements for your salon, reach out directly via call or SMS:'}
+                {t.modalBody}
               </p>
 
-              {/* Direct Contact Actions: Phone & SMS */}
+              {/* Direct Contact Actions */}
               <div className="space-y-3">
-                {/* Direct Phone Call */}
-                <a
-                  href="tel:+989964222821"
-                  className="w-full py-3.5 px-4 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[0.99] transition-all shadow-sm"
-                >
-                  <Phone size={17} />
-                  <span>{isRtl ? 'تماس تلفنی مستقیم: ۰۹۹۶۴۲۲۲۸۲۱' : 'Call Direct: +989964222821'}</span>
-                </a>
+                {isArabicEdition ? (
+                  <>
+                    {/* Direct WhatsApp (Arabic edition only) */}
+                    <a
+                      href={buildWhatsAppUrl(
+                        '+447547643679',
+                        selectedPlanForInquiry
+                          ? t.smsPlanBodyTemplate.replace('{plan}', selectedPlanForInquiry.name.ar)
+                          : t.smsGeneralBody
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3.5 px-4 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[0.99] transition-all shadow-sm"
+                    >
+                      <WhatsAppIcon size={17} />
+                      <span>{t.modalDirectCall}</span>
+                    </a>
 
-                {/* Direct SMS (Native SMS App) */}
-                <a
-                  href={`sms:+989964222821?body=${encodeURIComponent(
-                    selectedPlanForInquiry
-                      ? `سلام، مایل به دریافت مشاوره در خصوص ${selectedPlanForInquiry.name.fa} برای سالن زیبایی هستم.`
-                      : (isRtl ? 'سلام، مایل به دریافت مشاوره در خصوص راهکار سالن زیبایی هستم.' : 'Hello, I would like to inquire about the beauty salon solution.')
-                  )}`}
-                  className="w-full py-3.5 px-4 border border-black/30 dark:border-white/30 text-black dark:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.99] transition-colors"
-                >
-                  <MessageSquare size={17} />
-                  <span>{isRtl ? 'ارسال پیامک (SMS): ۰۹۹۶۴۲۲۲۸۲۱' : 'Send SMS: +989964222821'}</span>
-                </a>
+                    {/* 1-Click Copy WhatsApp Number */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (navigator.clipboard) {
+                          navigator.clipboard.writeText('+447547643679');
+                          setToastMessage(t.modalCopyToast);
+                          setTimeout(() => setToastMessage(null), 3000);
+                        }
+                      }}
+                      className="w-full py-2.5 px-4 text-xs font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center gap-2 border border-dashed border-black/20 dark:border-white/20 hover:border-black/50 dark:hover:border-white/50 cursor-pointer"
+                    >
+                      <Copy size={14} />
+                      <span>{t.modalCopyPhone}</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {/* Direct Phone Call */}
+                    <a
+                      href="tel:+989964222821"
+                      className="w-full py-3.5 px-4 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[0.99] transition-all shadow-sm"
+                    >
+                      <Phone size={17} />
+                      <span>{t.modalDirectCall}</span>
+                    </a>
 
-                {/* 1-Click Copy Phone Number */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText('+989964222821');
-                      setToastMessage(isRtl ? 'شماره ۰۹۹۶۴۲۲۲۸۲۱ کپی شد' : 'Phone copied: +989964222821');
-                      setTimeout(() => setToastMessage(null), 3000);
-                    }
-                  }}
-                  className="w-full py-2.5 px-4 text-xs font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center gap-2 border border-dashed border-black/20 dark:border-white/20 hover:border-black/50 dark:hover:border-white/50 cursor-pointer"
-                >
-                  <Copy size={14} />
-                  <span>{isRtl ? 'کپی شماره تماس (۰۹۹۶۴۲۲۲۸۲۱)' : 'Copy phone number (+989964222821)'}</span>
-                </button>
+                    {/* Direct SMS (Native SMS App) */}
+                    <a
+                      href={`sms:+989964222821?body=${encodeURIComponent(
+                        selectedPlanForInquiry
+                          ? t.smsPlanBodyTemplate.replace('{plan}', selectedPlanForInquiry.name[lang])
+                          : t.smsGeneralBody
+                      )}`}
+                      className="w-full py-3.5 px-4 border border-black/30 dark:border-white/30 text-black dark:text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.99] transition-colors"
+                    >
+                      <MessageSquare size={17} />
+                      <span>{t.modalDirectSms}</span>
+                    </a>
+
+                    {/* 1-Click Copy Phone Number */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (navigator.clipboard) {
+                          navigator.clipboard.writeText('+989964222821');
+                          setToastMessage(t.modalCopyToast);
+                          setTimeout(() => setToastMessage(null), 3000);
+                        }
+                      }}
+                      className="w-full py-2.5 px-4 text-xs font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center gap-2 border border-dashed border-black/20 dark:border-white/20 hover:border-black/50 dark:hover:border-white/50 cursor-pointer"
+                    >
+                      <Copy size={14} />
+                      <span>{t.modalCopyPhone}</span>
+                    </button>
+                  </>
+                )}
 
                 {/* Email Option */}
                 <div className="pt-2 text-center">
                   <a
                     href={`mailto:vibia.studio@gmail.com?subject=${encodeURIComponent(
-                      selectedPlanForInquiry ? `Salon Inquiry: ${selectedPlanForInquiry.name.en}` : 'Salon Solution Inquiry'
+                      selectedPlanForInquiry
+                        ? `${t.mailtoPlanSubjectPrefix} ${selectedPlanForInquiry.name[isArabicEdition ? 'ar' : 'en']}`
+                        : t.mailtoGeneralSubject
                     )}`}
                     className="text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors inline-block"
                   >

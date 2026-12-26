@@ -1,32 +1,26 @@
 import { useState, useEffect, useCallback } from 'react';
+import {
+  AppRoute,
+  ParsedRoute,
+  buildRoutePath,
+  parseRouteLocation,
+} from '../utils/routing';
 
-export type AppRoute = 'home' | 'pricing';
+export type { AppRoute, ParsedRoute };
 
 export function useRouter() {
-  const getRouteFromUrl = useCallback((): AppRoute => {
-    if (typeof window === 'undefined') return 'home';
-    const path = window.location.pathname.toLowerCase();
-    const hash = window.location.hash.toLowerCase();
-
-    if (
-      path.startsWith('/pricing') ||
-      path.startsWith('/plans') ||
-      path.startsWith('/salon') ||
-      path.startsWith('/tariffs') ||
-      hash.includes('pricing') ||
-      hash.includes('plans') ||
-      hash.includes('salon')
-    ) {
-      return 'pricing';
+  const getParsedFromUrl = useCallback((): ParsedRoute => {
+    if (typeof window === 'undefined') {
+      return { route: 'home', isArabicEdition: false };
     }
-    return 'home';
+    return parseRouteLocation(window.location.pathname, window.location.hash);
   }, []);
 
-  const [route, setRoute] = useState<AppRoute>(getRouteFromUrl);
+  const [parsed, setParsed] = useState<ParsedRoute>(getParsedFromUrl);
 
   useEffect(() => {
     const handleLocationChange = () => {
-      setRoute(getRouteFromUrl());
+      setParsed(getParsedFromUrl());
     };
 
     window.addEventListener('popstate', handleLocationChange);
@@ -36,16 +30,24 @@ export function useRouter() {
       window.removeEventListener('popstate', handleLocationChange);
       window.removeEventListener('hashchange', handleLocationChange);
     };
-  }, [getRouteFromUrl]);
+  }, [getParsedFromUrl]);
 
-  const navigateTo = useCallback((newRoute: AppRoute) => {
-    const targetPath = newRoute === 'pricing' ? '/pricing' : '/';
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState(null, '', targetPath);
-    }
-    setRoute(newRoute);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigateTo = useCallback(
+    (newRoute: AppRoute, options?: { isArabicEdition?: boolean }) => {
+      const targetArabic = options?.isArabicEdition ?? parsed.isArabicEdition;
+      const targetPath = buildRoutePath(newRoute, targetArabic);
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
+      setParsed({ route: newRoute, isArabicEdition: targetArabic });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [parsed.isArabicEdition]
+  );
 
-  return { route, navigateTo };
+  return {
+    route: parsed.route,
+    isArabicEdition: parsed.isArabicEdition,
+    navigateTo,
+  };
 }

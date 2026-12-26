@@ -1,32 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { SMOOTH_EASE } from '../utils/motion';
 
 interface PreloaderProps {
   isLoading: boolean;
 }
 
 export const Preloader: React.FC<PreloaderProps> = ({ isLoading }) => {
-  const [show, setShow] = useState(true);
-
-  useEffect(() => {
-    if (!isLoading) {
-      setTimeout(() => setShow(false), 800);
-    }
-  }, [isLoading]);
-
   return (
     <AnimatePresence>
-      {show && (
+      {isLoading && (
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
           exit={{ 
             opacity: 0,
-            scale: 1.05,
-            filter: "blur(10px)"
+            scale: 1.02,
           }}
-          transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[9999] bg-[#050505] flex flex-col items-center justify-center overflow-hidden"
+          transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+          className="fixed inset-0 z-[9999] bg-[#050505] flex flex-col items-center justify-center overflow-hidden will-change-transform"
         >
           {/* Subtle Grid Background for Professional Depth */}
           <div className="absolute inset-0 z-0 opacity-10 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_100%)]"></div>
