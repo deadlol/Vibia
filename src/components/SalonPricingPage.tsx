@@ -40,6 +40,7 @@ interface SalonPricingPageProps {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
   onNavigateHome: () => void;
+  onNavigateToArabic?: () => void;
 }
 
 export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
@@ -47,7 +48,8 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
   setLang,
   theme,
   toggleTheme,
-  onNavigateHome
+  onNavigateHome,
+  onNavigateToArabic
 }) => {
   const isRtl = isRtlLang(lang);
   const isFa = lang === 'fa';
@@ -215,14 +217,37 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
 
-            {/* Language Switcher (hidden on standalone /ar edition) */}
+            {/* Language Switcher + subtle Arabic edition link (hidden on standalone /ar edition) */}
             {!isArabicEdition && (
-              <button
-                onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
-                className="px-2 py-1 text-xs font-bold hover:opacity-70 transition-opacity focus:outline-none cursor-pointer border border-black/20 dark:border-white/20"
-              >
-                {lang === 'en' ? 'فا' : 'EN'}
-              </button>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
+                  className="px-2 py-1 text-xs font-bold hover:opacity-70 transition-opacity focus:outline-none cursor-pointer border border-black/20 dark:border-white/20"
+                >
+                  {lang === 'en' ? 'فا' : 'EN'}
+                </button>
+                <a
+                  href="/ar/pricing"
+                  dir="rtl"
+                  lang="ar"
+                  onClick={(e) => {
+                    if (
+                      onNavigateToArabic &&
+                      !e.metaKey &&
+                      !e.ctrlKey &&
+                      !e.shiftKey &&
+                      !e.altKey &&
+                      e.button === 0
+                    ) {
+                      e.preventDefault();
+                      onNavigateToArabic();
+                    }
+                  }}
+                  className="font-arabic text-[11px] font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors px-1 whitespace-nowrap shrink-0"
+                >
+                  العَرَبِيّة
+                </a>
+              </div>
             )}
 
             {/* Back to Home Button (Desktop) */}

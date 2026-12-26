@@ -13,6 +13,7 @@ interface HeaderProps {
   dict: ContentDictionary;
   theme?: 'light' | 'dark';
   toggleTheme?: () => void;
+  onNavigateToArabic?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   dict,
   theme = 'light',
   toggleTheme,
+  onNavigateToArabic,
 }) => {
   const isRtl = isRtlLang(lang);
   const isArabicEdition = lang === 'ar';
@@ -150,14 +152,41 @@ export const Header: React.FC<HeaderProps> = ({
               )}
 
               {!isArabicEdition && (
-                <motion.button
-                  whileTap={{ scale: 0.92 }}
-                  onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
-                  className="text-sm font-bold cursor-pointer hover:opacity-60 border-b-2 border-black dark:border-white pb-0.5 transition-opacity focus:outline-none whitespace-nowrap shrink-0"
-                  aria-label="Toggle language"
-                >
-                  {lang === 'en' ? 'FA' : 'EN'}
-                </motion.button>
+                <div className="flex items-center gap-2.5 md:gap-3">
+                  <motion.button
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => setLang(lang === 'en' ? 'fa' : 'en')}
+                    className="text-sm font-bold cursor-pointer hover:opacity-60 border-b-2 border-black dark:border-white pb-0.5 transition-opacity focus:outline-none whitespace-nowrap shrink-0"
+                    aria-label="Toggle language"
+                  >
+                    {lang === 'en' ? 'FA' : 'EN'}
+                  </motion.button>
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-px bg-black/20 dark:bg-white/20"
+                  />
+                  <a
+                    href="/ar"
+                    dir="rtl"
+                    lang="ar"
+                    onClick={(e) => {
+                      if (
+                        onNavigateToArabic &&
+                        !e.metaKey &&
+                        !e.ctrlKey &&
+                        !e.shiftKey &&
+                        !e.altKey &&
+                        e.button === 0
+                      ) {
+                        e.preventDefault();
+                        onNavigateToArabic();
+                      }
+                    }}
+                    className="font-arabic text-[11px] font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                  >
+                    العَرَبِيّة
+                  </a>
+                </div>
               )}
 
               <nav className="flex items-center gap-3 md:gap-4 text-black dark:text-white" aria-label="Social Links">

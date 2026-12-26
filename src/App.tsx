@@ -103,6 +103,7 @@ export default function App() {
               theme={theme}
               toggleTheme={toggleTheme}
               onNavigateHome={() => navigateTo('home')}
+              onNavigateToArabic={() => navigateTo('pricing', { isArabicEdition: true })}
             />
           </motion.div>
         ) : (
@@ -123,6 +124,10 @@ export default function App() {
               dict={dict}
               theme={theme}
               toggleTheme={toggleTheme}
+              onNavigateToArabic={() => {
+                setActivePanel('home');
+                navigateTo('home', { isArabicEdition: true });
+              }}
             />
 
             <EdgeNav
