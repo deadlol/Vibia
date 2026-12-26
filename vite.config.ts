@@ -1,11 +1,37 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, Plugin} from 'vite';
+import {buildStaticRouteFiles} from './src/utils/staticRoutes';
+
+function spaStaticRoutesPlugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'vibia-spa-static-routes',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const distDir = path.resolve(__dirname, outDir);
+      const indexPath = path.join(distDir, 'index.html');
+      if (!fs.existsSync(indexPath)) return;
+
+      const baseHtml = fs.readFileSync(indexPath, 'utf8');
+      const files = buildStaticRouteFiles(baseHtml);
+
+      for (const file of files) {
+        const targetPath = path.join(distDir, file.relativePath);
+        fs.mkdirSync(path.dirname(targetPath), {recursive: true});
+        fs.writeFileSync(targetPath, file.html, 'utf8');
+      }
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), spaStaticRoutesPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
