@@ -1,0 +1,40 @@
+# VIBIA Agency (ویبیا | وكالة فيبيا)
+
+> Multidisciplinary creative & software agency specializing in Visual Identity & Product Design, Web & Custom Software Development, Public Relations Management, Digital Marketing, and a turnkey Beauty Salon Digital Operating System.
+
+Website: https://vibia.ir
+Languages: Persian (fa), English (en), Standalone Arabic edition (ar)
+
+## Canonical Routes
+- https://vibia.ir/ — Main Agency Website (Persian & English toggle)
+- https://vibia.ir/pricing — Beauty Salon Digital Operating System & Pricing (Persian in Tomans, English in USD)
+- https://vibia.ir/ar — Standalone Arabic Edition (Modern Standard Arabic, dedicated Gulf/Arab market)
+- https://vibia.ir/ar/pricing — Arabic Beauty Salon Digital Operating System & Pricing (USD)
+
+## Core Agency Services
+1. **Visual Identity & Product Design** (هویت بصری و طراحی محصول / الهوية البصرية وتصميم المنتجات): Brand identity systems, design systems, and UI/UX design for digital products.
+2. **Web & Custom Software Development** (توسعه وب و نرم‌افزار اختصاصی / تطوير الويب والبرمجيات المخصصة): High-performance websites, web applications, and bespoke business software.
+3. **Public Relations Management** (مدیریت روابط عمومی / إدارة العلاقات العامة): Corporate communications, media relations, brand reputation, and crisis management.
+4. **Digital Marketing** (دیجیتال مارکتینگ / التسويق الرقمي): Performance advertising campaigns, SEO, content marketing, and conversion rate optimization.
+
+## Beauty Salon Digital Operating System — Pricing
+All tiers include custom setup/deployment (one-time) plus a monthly maintenance & infrastructure subscription (20% off with annual billing).
+
+### English (`/pricing` EN) & Arabic (`/ar/pricing`) — USD
+- **Plan 1: Starter**: $750 setup + $80/month ($64/month billed annually)
+- **Plan 2: Professional (Recommended)**: $1,000 setup + $130/month ($104/month billed annually)
+- **Plan 3: Premium / Total Solution**: $1,400 setup + $170/month ($136/month billed annually)
+
+### Persian (`/pricing` FA) — Tomans
+- **پلن ۱: استارتر (Starter)**: ۴۵,۰۰۰,۰۰۰ تومان هزینه راه‌اندازی + ۵,۰۰۰,۰۰۰ تومان ماهانه (۴,۰۰۰,۰۰۰ تومان در پرداخت سالانه)
+- **پلن ۲: حرفه‌ای (Professional — پیشنهادی)**: ۶۰,۰۰۰,۰۰۰ تومان هزینه راه‌اندازی + ۸,۰۰۰,۰۰۰ تومان ماهانه (۶,۴۰۰,۰۰۰ تومان در پرداخت سالانه)
+- **پلن ۳: جامع و پیشرفته (Premium / Total Solution)**: ۸۵,۰۰۰,۰۰۰ تومان هزینه راه‌اندازی + ۱۰,۰۰۰,۰۰۰ تومان ماهانه (۸,۰۰۰,۰۰۰ تومان در پرداخت سالانه)
+
+## Selected Portfolio Projects
+- Velora Jewelry & Accessories — https://velora-pearl-two.vercel.app/
+- LOL Store E-Commerce — https://lol-app-ochre.vercel.app/
+- Nexus Crypto Tracker — https://nexus-crypto-three.vercel.app/
+
+## Official Contact Channels
+- **Persian & English Edition (`/` & `/pricing`)**: Phone & SMS `+989964222821` | Email `vibia.studio@gmail.com`
+- **Arabic Edition (`/ar` & `/ar/pricing`)**: WhatsApp Only `+989197970536` (https://wa.me/989197970536) | Email `vibia.studio@gmail.com`
