@@ -230,7 +230,7 @@ export const content: Record<Lang, ContentDictionary> = {
     phoneLabel: "واتساب",
     emailLabel: "البريد الإلكتروني",
     creditsLabel: "حقوق النشر",
-    phoneValue: "+447547643679",
+    phoneValue: "+989197970536",
     emailValue: "vibia.studio@gmail.com",
     creditsValue: "© 2026 استوديو فيبيا. جميع الحقوق محفوظة.",
     copied: "تم النسخ",

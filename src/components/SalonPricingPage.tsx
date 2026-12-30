@@ -954,7 +954,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
             {isArabicEdition ? (
               <>
                 <a
-                  href={buildWhatsAppUrl('+447547643679', t.smsGeneralBody)}
+                  href={buildWhatsAppUrl('+989197970536', t.smsGeneralBody)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-6 py-3.5 bg-white text-black dark:bg-black dark:text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2"
@@ -1025,7 +1025,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
         <div className="flex items-center gap-2">
           {isArabicEdition ? (
             <a
-              href={buildWhatsAppUrl('+447547643679', t.smsGeneralBody)}
+              href={buildWhatsAppUrl('+989197970536', t.smsGeneralBody)}
               target="_blank"
               rel="noopener noreferrer"
               className="h-10 px-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shadow-sm"
@@ -1102,7 +1102,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                     {/* Direct WhatsApp (Arabic edition only) */}
                     <a
                       href={buildWhatsAppUrl(
-                        '+447547643679',
+                        '+989197970536',
                         selectedPlanForInquiry
                           ? t.smsPlanBodyTemplate.replace('{plan}', selectedPlanForInquiry.name.ar)
                           : t.smsGeneralBody
@@ -1120,7 +1120,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                       type="button"
                       onClick={() => {
                         if (navigator.clipboard) {
-                          navigator.clipboard.writeText('+447547643679');
+                          navigator.clipboard.writeText('+989197970536');
                           setToastMessage(t.modalCopyToast);
                           setTimeout(() => setToastMessage(null), 3000);
                         }

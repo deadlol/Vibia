@@ -76,8 +76,8 @@ test('buildConsultationMailto returns plain mailto without service and localized
 });
 
 test('buildWhatsAppUrl formats digits cleanly with optional encoded Arabic message', () => {
-  assert.equal(buildWhatsAppUrl('+447547643679'), 'https://wa.me/447547643679');
-  const withText = buildWhatsAppUrl('+447547643679', 'مرحباً، أرغب في الاستشارة.');
-  assert.ok(withText.startsWith('https://wa.me/447547643679?text='));
+  assert.equal(buildWhatsAppUrl('+989197970536'), 'https://wa.me/989197970536');
+  const withText = buildWhatsAppUrl('+989197970536', 'مرحباً، أرغب في الاستشارة.');
+  assert.ok(withText.startsWith('https://wa.me/989197970536?text='));
   assert.equal(decodeURIComponent(withText.split('?text=')[1]), 'مرحباً، أرغب في الاستشارة.');
 });
