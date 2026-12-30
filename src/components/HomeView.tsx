@@ -47,30 +47,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {dict.homeTitle}
             </h1>
 
-            <p className="mt-6 text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium max-w-xl mx-auto">
+            <p className="mt-6 text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium max-w-2xl mx-auto leading-relaxed">
               {dict.homeSubtitle}
             </p>
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
           <motion.button
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={SOFT_SPRING}
-            onClick={() => setActivePanel('works')}
-            className="px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs md:text-sm font-bold uppercase tracking-widest hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-colors duration-300 shadow-md cursor-pointer"
+            onClick={() => setActivePanel('contact')}
+            className="px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs md:text-sm font-bold tracking-wide hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-colors duration-300 shadow-md cursor-pointer"
           >
-            {dict.navWorks}
+            {dict.heroPrimaryCta}
           </motion.button>
           <motion.button
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={SOFT_SPRING}
-            onClick={() => setActivePanel('about')}
-            className="px-6 py-3 rounded-full border border-black text-black dark:border-white dark:text-white text-xs md:text-sm font-bold uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300 cursor-pointer"
+            onClick={() => setActivePanel('works')}
+            className="px-6 py-3 rounded-full border border-black text-black dark:border-white dark:text-white text-xs md:text-sm font-bold tracking-wide hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-300 cursor-pointer"
           >
-            {dict.navAbout}
+            {dict.heroSecondaryCta}
           </motion.button>
           {onNavigateToPricing && (
             <motion.button
@@ -78,7 +78,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               whileTap={{ scale: 0.97 }}
               transition={SOFT_SPRING}
               onClick={onNavigateToPricing}
-              className="px-6 py-3 rounded-full border border-blue-600/50 text-blue-600 dark:border-blue-400/50 dark:text-blue-400 text-xs md:text-sm font-bold uppercase tracking-widest hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-colors duration-300 cursor-pointer flex items-center gap-2"
+              className="px-6 py-3 rounded-full border border-blue-600/50 text-blue-600 dark:border-blue-400/50 dark:text-blue-400 text-xs md:text-sm font-bold tracking-wide hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 dark:hover:text-white transition-colors duration-300 cursor-pointer flex items-center gap-2"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
               <span>{dict.salonPlansCta}</span>

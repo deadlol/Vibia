@@ -33,7 +33,7 @@ export function useSEO(lang: Lang, route: AppRoute = 'home') {
           'پلن سالن زیبایی, تعرفه نرم افزار آرایشگاه, سیستم نوبت دهی سالن زیبایی, رزرو آنلاین آرایشگاه, CRM سالن زیبایی, اتوماسیون سالن, نرم افزار سالن زیبایی, ویبیا';
         imageAlt = 'راهکار جامع نرم‌افزاری مدیریت و نوبت‌دهی آنلاین سالن‌های زیبایی ویبیا';
       } else {
-        title = 'VIBIA — Beauty Salon Digital Operating System & Pricing Plans';
+        title = 'VIBIA, Beauty Salon Digital Operating System & Pricing Plans';
         description =
           'Explore Vibia’s turnkey digital solution for beauty salons: 24/7 online booking, SMS automation, staff rosters, CRM, and transparent modular USD pricing starting at $750 setup.';
         keywords =
@@ -41,26 +41,26 @@ export function useSEO(lang: Lang, route: AppRoute = 'home') {
         imageAlt = 'VIBIA Beauty Salon Digital Operating System';
       }
     } else if (isAr) {
-      title = 'فيبيا — الهوية البصرية وتصميم المنتجات، تطوير الويب، العلاقات العامة والتسويق الرقمي';
+      title = 'فيبيا (VIBIA) | هندسة العلامات التجارية، تطوير البرمجيات والنمو الرقمي';
       description =
-        'فيبيا (Vibia) وكالة متخصصة في الهوية البصرية وتصميم المنتجات، وتطوير الويب والبرمجيات المخصصة، وإدارة العلاقات العامة والتسويق الرقمي لنموّ العلامات التجارية.';
+        'في فيبيا، نوحّد تصميم المنتجات، تطوير البرمجيات المخصصة، العلاقات العامة الاستراتيجية، والتسويق القائم على الأداء ضمن شريك تنفيذي واحد—لتعظيم سرعة الإنجاز، اتساق العلامة التجارية، والعائد على الاستثمار (ROI).';
       keywords =
-        'فيبيا, وكالة فيبيا, الهوية البصرية, تصميم المنتجات, تجربة المستخدم, تطوير الويب, البرمجيات المخصصة, إدارة العلاقات العامة, التسويق الرقمي, سئو, نظام صالونات التجميل, Vibia';
-      imageAlt = 'وكالة فيبيا للإبداع والتقنية والحلول الرقمية';
+        'فيبيا, وكالة فيبيا, هندسة العلامات التجارية, الهوية البصرية, تصميم المنتجات, أنظمة التصميم, تطوير الويب, البرمجيات المخصصة, العلاقات العامة, الاتصال الاستراتيجي, التسويق الرقمي, SEO, منصة صالونات التجميل, VIBIA';
+      imageAlt = 'فيبيا (VIBIA) | هندسة العلامات التجارية، تطوير البرمجيات والنمو الرقمي';
     } else if (isFa) {
-      title = 'ویبیا — هویت بصری و طراحی محصول، توسعه وب، روابط عمومی و دیجیتال مارکتینگ';
+      title = 'ویبیا | آژانس معماری برند، مهندسی نرم‌افزار و رشد دیجیتال';
       description =
-        'ویبیا (Vibia) آژانس تخصصی هویت بصری و طراحی محصول، توسعه وب و نرم‌افزار اختصاصی، مدیریت روابط عمومی و دیجیتال مارکتینگ برای رشد پایدار برندها است.';
+        'معماری برند، مهندسی نرم‌افزار اختصاصی، روابط عمومی استراتژیک و دیجیتال مارکتینگ داده‌محور زیر یک سقف؛ شریک استراتژیک کسب‌وکارها برای رشد تجاری و بازگشت سرمایه.';
       keywords =
-        'ویبیا, آژانس ویبیا, هویت بصری, طراحی محصول, طراحی رابط کاربری, توسعه وب, نرم افزار اختصاصی, مدیریت روابط عمومی, دیجیتال مارکتینگ, سئو, برندینگ, Vibia, Vibia Studio';
-      imageAlt = 'آژانس خلاقیت و فناوری ویبیا';
+        'ویبیا, آژانس ویبیا, معماری برند, هویت بصری, طراحی محصول, سیستم طراحی, مهندسی نرم افزار, توسعه وب, روابط عمومی استراتژیک, دیجیتال مارکتینگ, سئو فنی, رشد داده‌محور, Vibia, Vibia Agency';
+      imageAlt = 'آژانس ویبیا — معماری برند، مهندسی نرم‌افزار و رشد دیجیتال';
     } else {
-      title = 'VIBIA — Brand & Product Design, Custom Software, PR & Digital Marketing';
+      title = 'VIBIA | Brand Architecture, Software Engineering & Digital Growth';
       description =
-        'Vibia is a multidisciplinary agency specializing in visual identity & product design, custom web and software development, public relations management, and digital marketing.';
+        'VIBIA unifies product design, custom software engineering, strategic PR, and performance marketing into one cohesive execution partner, maximizing speed, brand consistency, and ROI.';
       keywords =
-        'Vibia Agency, Visual Identity, Product Design, Custom Software Development, Web Development, Public Relations Management, Digital Marketing, Branding, UI UX, SEO';
-      imageAlt = 'VIBIA Creative & Technology Agency';
+        'VIBIA, Brand Architecture, Visual Identity, Design Systems, Custom Software Engineering, Full-Stack Web Apps, Public Relations, Strategic Communications, Digital Marketing, Performance Growth, Technical SEO, CRO';
+      imageAlt = 'VIBIA | Brand Architecture, Software Engineering & Digital Growth';
     }
 
     document.title = title;

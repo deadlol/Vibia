@@ -134,8 +134,8 @@ export const WorksPanel: React.FC<WorksPanelProps> = ({
           animate={isOpen ? 'visible' : 'hidden'}
           className="max-w-3xl lg:max-w-md w-full lg:my-auto mx-auto lg:mx-0"
         >
-          <motion.div variants={staggerItemVariants} className="flex items-center justify-between gap-3 mb-6 lg:mb-8">
-            <div className="flex items-center gap-3">
+          <motion.div variants={staggerItemVariants} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-6 lg:mb-8">
+            <div className="flex items-center gap-3 shrink-0">
               <span className="w-6 h-0.5 bg-black dark:bg-white" />
               <h2 className="text-xs tracking-widest font-bold text-gray-500 dark:text-gray-400">
                 {dict.selectedProjects}
@@ -147,10 +147,10 @@ export const WorksPanel: React.FC<WorksPanelProps> = ({
                 whileTap={{ scale: 0.96 }}
                 transition={SOFT_SPRING}
                 onClick={onNavigateToPricing}
-                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:opacity-75 transition-opacity flex items-center gap-1 cursor-pointer focus:outline-none whitespace-nowrap shrink-0"
+                className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:opacity-75 transition-opacity inline-flex items-center gap-1 cursor-pointer focus:outline-none text-start"
               >
                 <span>{dict.salonPlansShortCta}</span>
-                {isRtl ? <ArrowLeft size={12} /> : <ArrowRight size={12} />}
+                {isRtl ? <ArrowLeft size={12} className="shrink-0" /> : <ArrowRight size={12} className="shrink-0" />}
               </motion.button>
             )}
           </motion.div>
@@ -274,7 +274,7 @@ export const WorksPanel: React.FC<WorksPanelProps> = ({
               <div className="p-5 sm:p-6 border-b border-gray-100 dark:border-zinc-800 flex items-center justify-between gap-4 bg-gray-50 dark:bg-zinc-900/50">
                 <div>
                   <span className="text-xs font-semibold text-gray-500 dark:text-zinc-400 block mb-0.5">
-                    {selectedProject.category[lang]}
+                    {selectedProject.modalSubtitle[lang]}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black leading-tight">{selectedProject.title[lang]}</h3>
                 </div>
@@ -312,13 +312,30 @@ export const WorksPanel: React.FC<WorksPanelProps> = ({
                   {selectedProject.description[lang]}
                 </p>
 
-                {/* Clean unboxed editorial metadata list (no pill clutter) */}
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-2 border-t border-gray-100 dark:border-zinc-800 text-xs font-medium text-gray-500 dark:text-zinc-400">
-                  {selectedProject.tags.map((tag, i) => (
-                    <React.Fragment key={tag}>
-                      {i > 0 && <span aria-hidden="true">·</span>}
-                      <span>{tag.replace(/_/g, '/')}</span>
-                    </React.Fragment>
+                {/* Key Deliverables */}
+                <div className="pt-4 border-t border-gray-100 dark:border-zinc-800 space-y-1.5">
+                  <h4 className="text-xs font-extrabold tracking-wide text-black dark:text-white">
+                    {dict.deliverablesLabel}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-zinc-300 leading-relaxed font-medium">
+                    {selectedProject.deliverables[lang]}
+                  </p>
+                </div>
+
+                {/* Subtle fine pills for capability tags (Arabic tags in AR, spaced English tags in FA/EN) */}
+                <div
+                  dir={lang === 'ar' ? 'rtl' : 'ltr'}
+                  className={`flex flex-wrap items-center gap-2 pt-3 border-t border-gray-100 dark:border-zinc-800 ${
+                    lang === 'fa' ? 'justify-end' : 'justify-start'
+                  }`}
+                >
+                  {(lang === 'ar' ? selectedProject.tagsAr : selectedProject.tags).map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-gray-600 dark:text-zinc-300 bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.1]"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -339,7 +356,7 @@ export const WorksPanel: React.FC<WorksPanelProps> = ({
                   onClick={() => handleConsultClick(selectedProject)}
                   className="px-5 py-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-xs font-bold tracking-wide hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <span>{dict.requestConsultation}</span>
+                  <span>{selectedProject.ctaLabel[lang]}</span>
                   {isRtl ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
                 </motion.button>
               </div>

@@ -16,24 +16,24 @@ import {
 // پ (067E), چ (0686), ژ (0698), گ (06AF), Persian ک (06A9), Persian ی (06CC)
 const PERSIAN_ONLY_CHAR_REGEX = /[\u067E\u0686\u0698\u06AF\u06A9\u06CC]/;
 
-test('services list matches the exact 4 requested services in order across fa, en, and ar', () => {
+test('services list matches the exact 4 Executive B2B services in order across fa, en, and ar', () => {
   assert.equal(services.length, 4);
   assert.deepEqual(
     services.map((s) => s.title.fa),
     [
       'هویت بصری و طراحی محصول',
-      'توسعه وب و نرم‌افزار اختصاصی',
-      'مدیریت روابط عمومی',
-      'دیجیتال مارکتینگ',
+      'مهندسی وب و نرم‌افزار اختصاصی',
+      'روابط عمومی و ارتباطات استراتژیک',
+      'دیجیتال مارکتینگ و رشد داده‌محور',
     ]
   );
   assert.deepEqual(
     services.map((s) => s.title.en),
     [
       'Visual Identity & Product Design',
-      'Web & Custom Software Development',
-      'Public Relations Management',
-      'Digital Marketing',
+      'Custom Web & Software Engineering',
+      'Public Relations & Strategic Communications',
+      'Digital Marketing & Performance Growth',
     ]
   );
   assert.deepEqual(
@@ -41,23 +41,31 @@ test('services list matches the exact 4 requested services in order across fa, e
     [
       'الهوية البصرية وتصميم المنتجات',
       'تطوير الويب والبرمجيات المخصصة',
-      'إدارة العلاقات العامة',
-      'التسويق الرقمي',
+      'العلاقات العامة والاتصال الاستراتيجي',
+      'التسويق الرقمي والنمو القائم على البيانات',
     ]
   );
 });
 
-test('all service entries have complete trilingual copy, colors, tags, and existing local image files', () => {
+test('all service entries have complete trilingual copy, deliverables, CTAs, spaced English tags, Arabic tags, and existing local image files', () => {
   for (const service of services) {
     assert.ok(service.id.length > 0);
     for (const lang of ['fa', 'en', 'ar'] as const) {
       assert.ok(service.title[lang].trim().length > 0);
       assert.ok(service.category[lang].trim().length > 0);
+      assert.ok(service.modalSubtitle[lang].trim().length > 0);
       assert.ok(service.description[lang].trim().length > 40);
+      assert.ok(service.deliverables[lang].trim().length > 20);
+      assert.ok(service.ctaLabel[lang].trim().length > 5);
     }
     assert.match(service.bgHex, /^#[0-9a-fA-F]{6}$/);
     assert.match(service.accentColor, /^#[0-9a-fA-F]{6}$/);
     assert.ok(service.tags.length >= 4);
+    assert.ok(service.tagsAr.length >= 4);
+    for (const tag of service.tags) {
+      assert.equal(tag.includes('_'), false, `Tag "${tag}" must not contain underscores`);
+      assert.equal(/[a-z][A-Z]/.test(tag), false, `Tag "${tag}" must use spaces instead of concatenated PascalCase`);
+    }
 
     if (service.image.startsWith('/')) {
       const publicPath = path.resolve(process.cwd(), 'public', service.image.slice(1));
@@ -78,6 +86,20 @@ test('trilingual content dictionary has complete parity and no stale legacy term
   for (const term of staleTerms) {
     assert.equal(combinedCopy.includes(term), false, `Found stale term "${term}" in updated copy`);
   }
+
+  const englishCopy = JSON.stringify({
+    content: content.en,
+    services: services.map((s) => ({
+      title: s.title.en,
+      category: s.category.en,
+      modalSubtitle: s.modalSubtitle.en,
+      description: s.description.en,
+      deliverables: s.deliverables.en,
+      ctaLabel: s.ctaLabel.en,
+    })),
+    salonPlansContent: salonPlansContent.en,
+  });
+  assert.equal(englishCopy.includes('—'), false, 'English copy must use commas instead of em-dashes');
 });
 
 test('about collaboration process and portfolio projects are complete in all three languages', () => {
@@ -105,7 +127,15 @@ test('beauty salon plans data has complete Arabic translation and zero Persian l
 
   const arabicChunks: string[] = [
     JSON.stringify(content.ar),
-    ...services.flatMap((s) => [s.title.ar, s.category.ar, s.description.ar]),
+    ...services.flatMap((s) => [
+      s.title.ar,
+      s.category.ar,
+      s.modalSubtitle.ar,
+      s.description.ar,
+      s.deliverables.ar,
+      s.ctaLabel.ar,
+      ...s.tagsAr,
+    ]),
     JSON.stringify(salonPlansContent.ar),
     ...salonPlans.flatMap((p) => [
       p.badge?.ar ?? '',

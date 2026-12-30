@@ -963,7 +963,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                   <span>{t.callButton}</span>
                 </a>
                 <a
-                  href={`mailto:vibia.studio@gmail.com?subject=${encodeURIComponent(t.mailtoGeneralSubject)}`}
+                  href={`mailto:hello@vibia.ir?subject=${encodeURIComponent(t.mailtoGeneralSubject)}`}
                   className="w-full sm:w-auto px-6 py-3.5 border border-white dark:border-black text-white dark:text-black hover:bg-white/10 dark:hover:bg-black/10 active:scale-95 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                 >
                   <Mail size={16} />
@@ -1009,7 +1009,7 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
               {t.backToHome}
             </button>
             <span>·</span>
-            <span>vibia.studio@gmail.com</span>
+            <span>hello@vibia.ir</span>
           </div>
         </div>
       </footer>
@@ -1176,14 +1176,14 @@ export const SalonPricingPage: React.FC<SalonPricingPageProps> = ({
                 {/* Email Option */}
                 <div className="pt-2 text-center">
                   <a
-                    href={`mailto:vibia.studio@gmail.com?subject=${encodeURIComponent(
+                    href={`mailto:hello@vibia.ir?subject=${encodeURIComponent(
                       selectedPlanForInquiry
                         ? `${t.mailtoPlanSubjectPrefix} ${selectedPlanForInquiry.name[isArabicEdition ? 'ar' : 'en']}`
                         : t.mailtoGeneralSubject
                     )}`}
                     className="text-xs text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors inline-block"
                   >
-                    vibia.studio@gmail.com
+                    hello@vibia.ir
                   </a>
                 </div>
               </div>

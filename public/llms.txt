@@ -1,23 +1,23 @@
 # VIBIA Agency (ویبیا | وكالة فيبيا)
 
-> Multidisciplinary creative & software agency specializing in Visual Identity & Product Design, Web & Custom Software Development, Public Relations Management, Digital Marketing, and a turnkey Beauty Salon Digital Operating System.
+> Executive B2B brand architecture, custom software engineering, strategic PR, and data-driven growth agency, uniting design, engineering, communications, and ROI-focused acquisition under one accountable roof, alongside a turnkey Beauty Salon Platform (SaaS).
 
 Website: https://vibia.ir
 Languages: Persian (fa), English (en), Standalone Arabic edition (ar)
 
 ## Canonical Routes
 - https://vibia.ir/ — Main Agency Website (Persian & English toggle)
-- https://vibia.ir/pricing — Beauty Salon Digital Operating System & Pricing (Persian in Tomans, English in USD)
+- https://vibia.ir/pricing — Beauty Salon Platform & Pricing (Persian in Tomans, English in USD)
 - https://vibia.ir/ar — Standalone Arabic Edition (Modern Standard Arabic, dedicated Gulf/Arab market)
-- https://vibia.ir/ar/pricing — Arabic Beauty Salon Digital Operating System & Pricing (USD)
+- https://vibia.ir/ar/pricing — Arabic Beauty Salon Platform & Pricing (USD)
 
-## Core Agency Services
-1. **Visual Identity & Product Design** (هویت بصری و طراحی محصول / الهوية البصرية وتصميم المنتجات): Brand identity systems, design systems, and UI/UX design for digital products.
-2. **Web & Custom Software Development** (توسعه وب و نرم‌افزار اختصاصی / تطوير الويب والبرمجيات المخصصة): High-performance websites, web applications, and bespoke business software.
-3. **Public Relations Management** (مدیریت روابط عمومی / إدارة العلاقات العامة): Corporate communications, media relations, brand reputation, and crisis management.
-4. **Digital Marketing** (دیجیتال مارکتینگ / التسويق الرقمي): Performance advertising campaigns, SEO, content marketing, and conversion rate optimization.
+## Core Agency Solutions & Services
+1. **Visual Identity & Product Design** (هویت بصری و طراحی محصول / الهوية البصرية وتصميم المنتجات): Brand Strategy & Guidelines, Design Systems, UI/UX Design, and Interactive Product Prototypes.
+2. **Custom Web & Software Engineering** (مهندسی وب و نرم‌افزار اختصاصی / تطوير الويب والبرمجيات المخصصة): Multilingual Corporate Platforms, Custom Full-Stack Web Apps, Management Dashboards & Automation, API Integration & Technical Support.
+3. **Public Relations & Strategic Communications** (روابط عمومی و ارتباطات استراتژیک / العلاقات العامة والاتصال الاستراتيجي): Communications Strategy & Messaging, Media Relations & Press Releases, Executive & Brand Positioning, Crisis Communication Protocols.
+4. **Digital Marketing & Performance Growth** (دیجیتال مارکتینگ و رشد داده‌محور / التسويق الرقمي والنمو القائم على البيانات): Technical & Content SEO, Performance Ad Campaigns, Conversion Rate Optimization (CRO), Analytics Dashboards & ROI Reporting.
 
-## Beauty Salon Digital Operating System — Pricing
+## Ready SaaS Product: Beauty Salon Platform — Pricing
 All tiers include custom setup/deployment (one-time) plus a monthly maintenance & infrastructure subscription (20% off with annual billing).
 
 ### English (`/pricing` EN) & Arabic (`/ar/pricing`) — USD
@@ -31,10 +31,11 @@ All tiers include custom setup/deployment (one-time) plus a monthly maintenance 
 - **پلن ۳: جامع و پیشرفته (Premium / Total Solution)**: ۸۵,۰۰۰,۰۰۰ تومان هزینه راه‌اندازی + ۱۰,۰۰۰,۰۰۰ تومان ماهانه (۸,۰۰۰,۰۰۰ تومان در پرداخت سالانه)
 
 ## Selected Portfolio Projects
-- Velora Jewelry & Accessories — https://velora-pearl-two.vercel.app/
-- LOL Store E-Commerce — https://lol-app-ochre.vercel.app/
+- Armin Amani's Portfolio — https://armin-amani.vercel.app/
+- A Video Game's Landing Page — https://lol-app-ochre.vercel.app/
 - Nexus Crypto Tracker — https://nexus-crypto-three.vercel.app/
 
 ## Official Contact Channels
-- **Persian & English Edition (`/` & `/pricing`)**: Phone & SMS `+989964222821` | Email `vibia.studio@gmail.com`
-- **Arabic Edition (`/ar` & `/ar/pricing`)**: WhatsApp Only `+989197970536` (https://wa.me/989197970536) | Email `vibia.studio@gmail.com`
+- **Persian & English Edition (`/` & `/pricing`)**: Phone & WhatsApp `+98 996 422 2821` | Corporate Email `hello@vibia.ir`
+- **Arabic Edition (`/ar` & `/ar/pricing`)**: WhatsApp Only `+98 919 797 0536` (https://wa.me/989197970536) | Corporate Email `hello@vibia.ir`
+- **Response SLA**: Within 24 business hours

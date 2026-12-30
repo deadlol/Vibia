@@ -2,48 +2,53 @@ import { ContentDictionary, Lang, Service } from '../types';
 
 export const content: Record<Lang, ContentDictionary> = {
   en: {
-    homeTitle: "Crafting Iconic Brands, Custom Software & Digital Growth",
-    homeSubtitle: "At Vibia, we unite visual identity and product design with custom web engineering, public relations management, and digital marketing to build category-leading brands.",
+    homeTitle: "Brand Architecture, Software Engineering & Commercial Growth, Under One Roof.",
+    homeSubtitle: "Ambitious businesses shouldn't lose momentum managing fragmented vendors. VIBIA unifies product design, custom software engineering, strategic PR, and performance marketing into one cohesive execution partner, maximizing speed, brand consistency, and ROI.",
+    heroPrimaryCta: "Book a Consultation",
+    heroSecondaryCta: "Explore Services",
     navWorks: "SERVICES",
-    navAbout: "ABOUT AGENCY",
+    navAbout: "ABOUT VIBIA",
     navContact: "CONTACT",
     navHome: "HOME",
     backLabel: "BACK",
     panelNavAriaLabel: "Panel Navigation",
-    salonPlansCta: "Salon Solutions & Pricing",
-    salonPlansShortCta: "Salon Plans",
+    salonPlansCta: "Salon Management Platform",
+    salonPlansShortCta: "Ready-Made Products: Beauty Salon Management Platform",
     selectedProjects: "OUR SERVICES",
     viewProject: "VIEW",
-    requestConsultation: "Request Consultation",
+    deliverablesLabel: "Key Deliverables",
+    requestConsultation: "Book a Consultation",
     inquiryTopicLabel: "Selected service",
-    callNow: "Call",
-    sendEmail: "Email",
+    callNow: "Direct Call",
+    whatsappNow: "WhatsApp",
+    sendEmail: "Send Email",
+    copyLabel: "Copy",
     close: "CLOSE",
-    aboutTitle: "ABOUT OUR AGENCY",
-    aboutBigTitle: "Uniting distinctive design, custom engineering, and strategic communications to scale modern brands",
-    aboutBioPara1: "Vibia is a multidisciplinary studio specializing in visual identity, product design, custom web and software development, public relations management, and digital marketing. We partner with ambitious businesses to turn brand vision into cohesive digital products and measurable market impact.",
-    aboutBioPara2: "Bringing together senior product designers, full-stack engineers, PR strategists, and growth marketers under one roof, we guide every engagement from initial concept and engineering to media positioning and sustained audience growth.",
-    processHeader: "HOW WE WORK",
+    aboutTitle: "ABOUT VIBIA",
+    aboutBigTitle: "Your Strategic Partner at the Intersection of Design, Technology & Market Growth.",
+    aboutBioPara1: "Most scaling companies hit the same bottleneck: disconnect between design, engineering, and marketing. Products get built off-brand, or campaigns launch on infrastructure that can't convert. VIBIA exists to eliminate that gap.",
+    aboutBioPara2: "By uniting systems-level design, senior software engineering, and strategic communications, we partner with leadership teams from initial product architecture to market capture, backed by transparent governance, clear KPIs, and an uncompromising focus on sustainable growth.",
+    processHeader: "OUR PROCESS",
     processSteps: [
       {
         number: "01",
         title: "Discovery & Strategy",
-        summary: "Auditing market position, audience behavior, and business objectives."
+        summary: "Current-state audit, competitive analysis, and a technical and commercial roadmap tied to measurable business goals."
       },
       {
         number: "02",
-        title: "Design & Architecture",
-        summary: "Crafting visual identity, product UX, and scalable technical blueprints."
+        title: "Systems Design & Architecture",
+        summary: "Brand identity systems, interactive UI/UX prototypes, and scalable software architecture built for longevity."
       },
       {
         number: "03",
-        title: "Build & Production",
-        summary: "Engineering custom web platforms and complete brand deliverables."
+        title: "Engineering & Delivery",
+        summary: "Clean, secure full-stack development with multi-layer quality assurance and structured milestone delivery."
       },
       {
         number: "04",
-        title: "PR & Growth",
-        summary: "Driving media authority, digital campaigns, and measurable conversion."
+        title: "Launch, Authority & Growth",
+        summary: "Strategic market entry through targeted PR, performance campaigns, and continuous conversion optimization."
       }
     ],
     projectsHeader: "SELECTED WORK",
@@ -71,60 +76,95 @@ export const content: Record<Lang, ContentDictionary> = {
       }
     ],
     getInTouch: "Get in touch",
-    phoneLabel: "PHONE",
-    emailLabel: "EMAIL",
-    creditsLabel: "CREDITS",
+    contactEyebrow: "START A CONVERSATION",
+    contactHeadline: "Ready to Elevate Your Brand & Digital Infrastructure?",
+    contactSubtitle: "Share a brief overview of your objectives. Our strategy and engineering leads will review your inquiry and follow up within 24 business hours.",
+    contactSlaLabel: "RESPONSE SLA",
+    contactSla: "Typically responds within 24 business hours",
+    whatsappGreeting: "Hello VIBIA team, I would like to discuss a new project.",
+    contactForm: {
+      nameLabel: "Full Name & Company",
+      namePlaceholder: "e.g., Alex Morgan, Horizon Group",
+      contactLabel: "Work Email or WhatsApp",
+      contactPlaceholder: "name@company.com",
+      servicesLabel: "Area of Interest",
+      serviceChips: [
+        { id: "brand-product", label: "Brand & Product Design" },
+        { id: "web-software", label: "Custom Software & Web" },
+        { id: "public-relations", label: "Public Relations" },
+        { id: "digital-marketing", label: "Digital Marketing" },
+        { id: "salon-platform", label: "Salon Platform (SaaS)" }
+      ],
+      overviewLabel: "Project Overview",
+      overviewPlaceholder: "Briefly describe your goals, scope, or target timeline...",
+      submitCta: "Submit Inquiry & Request a Call",
+      successMessage: "Thank you. Your brief has been received, our team will respond within 24 business hours.",
+      sendViaWhatsApp: "Send Brief via WhatsApp",
+      sendViaEmail: "Open in Email",
+      newInquiry: "Submit another inquiry",
+      errorNameRequired: "Please enter your name or company.",
+      errorContactInvalid: "Please enter a valid work email or WhatsApp number."
+    },
+    phoneLabel: "WHATSAPP & PHONE",
+    emailLabel: "DIRECT EMAIL",
+    creditsLabel: "COPYRIGHT",
     phoneValue: "+989964222821",
-    emailValue: "vibia.studio@gmail.com",
-    creditsValue: "© 2026 VIBIA STUDIO. ALL RIGHTS RESERVED.",
+    phoneDisplay: "+98 996 422 2821",
+    emailValue: "hello@vibia.ir",
+    creditsValue: "© 2026 VIBIA Agency. All rights reserved.",
     copied: "COPIED",
   },
   fa: {
-    homeTitle: 'خلق هویت ماندگار، مهندسی نرم‌افزار و رشد هوشمند برند',
-    homeSubtitle: 'در ویبیا، هویت بصری و طراحی محصول را با توسعه وب و نرم‌افزار اختصاصی، مدیریت روابط عمومی و دیجیتال مارکتینگ یکپارچه می‌کنیم تا برند شما در بازار متمایز و پیشرو باشد.',
+    homeTitle: "معماری برند، مهندسی نرم‌افزار و رشد تجاری؛ یکپارچه در یک آژانس.",
+    homeSubtitle: "کسب‌وکارهای پیشرو برای رشد، به چند پیمانکار پراکنده نیاز ندارند. در ویبیا، طراحی محصول، توسعه نرم‌افزار اختصاصی، روابط عمومی و بازاریابی داده‌محور را زیر یک سقف هم‌راستا می‌کنیم تا سرعت اجرا، انسجام برند و بازگشت سرمایه شما به حداکثر برسد.",
+    heroPrimaryCta: "رزرو جلسه مشاوره",
+    heroSecondaryCta: "راهکارها و خدمات",
     navWorks: "خدمات ما",
-    navAbout: "درباره آژانس",
+    navAbout: "درباره ویبیا",
     navContact: "تماس با ما",
     navHome: "خانه",
     backLabel: "بازگشت",
     panelNavAriaLabel: "ناوبری بخش‌ها",
-    salonPlansCta: "پلن‌های راهکار سالن زیبایی",
-    salonPlansShortCta: "پلن‌های سالن زیبایی",
+    salonPlansCta: "راهکار اختصاصی سالن‌های زیبایی",
+    salonPlansShortCta: "محصولات آماده: پلتفرم مدیریت سالن‌های زیبایی",
     selectedProjects: "خدمات ما",
     viewProject: "مشاهده",
-    requestConsultation: "درخواست مشاوره برای این خدمت",
+    deliverablesLabel: "خروجی‌ها و خدمات کلیدی",
+    requestConsultation: "رزرو جلسه مشاوره",
     inquiryTopicLabel: "موضوع مشاوره",
     callNow: "تماس مستقیم",
+    whatsappNow: "واتساپ",
     sendEmail: "ارسال ایمیل",
+    copyLabel: "کپی",
     close: "بستن",
-    aboutTitle: "درباره آژانس ما",
-    aboutBigTitle: "پیوند میان طراحی ماندگار، مهندسی نرم‌افزار و ارتباطات اثرگذار برای رشد برندها.",
-    aboutBioPara1: "ویبیا یک آژانس چندتخصصی در حوزه هویت بصری و طراحی محصول، توسعه وب و نرم‌افزار اختصاصی، مدیریت روابط عمومی و دیجیتال مارکتینگ است. ما به کسب‌وکارها کمک می‌کنیم از شکل‌گیری هویت برند و ساخت محصولات دیجیتال تا دیده‌شدن در رسانه‌ها و جذب مشتریان واقعی، مسیری منسجم و قابل اندازه‌گیری را طی کنند.",
-    aboutBioPara2: "با تکیه بر تیمی هماهنگ از طراحان محصول، توسعه‌دهندگان ارشد، استراتژیست‌های ارتباطات و متخصصان بازاریابی دیجیتال، هر پروژه را از مرحله ایده‌پردازی تا اجرا و رشد پایدار در بازار با بالاترین استاندارد کیفی همراهی می‌کنیم.",
+    aboutTitle: "درباره ویبیا",
+    aboutBigTitle: "شریک استراتژیک برندها در تقاطع طراحی، فناوری و بازار.",
+    aboutBioPara1: "بیشتر کسب‌وکارها هنگام توسعه، درگیر گسست میان تیم‌های فنی، طراحی و بازاریابی می‌شوند؛ محصولی ساخته می‌شود که با هویت برند هم‌خوان نیست یا کمپینی اجرا می‌شود که زیرساخت فنی پاسخگوی آن نیست. ویبیا برای حذف همین شکاف شکل گرفته است.",
+    aboutBioPara2: "ما با ترکیب تفکر مهندسی، طراحی سیستماتیک و استراتژی‌های ارتباطی، از لحظه تعریف مدل محصول تا استقرار نرم‌افزار و جذب سهم بازار در کنار مدیران می‌ایستیم؛ با قراردادهای شفاف، شاخص‌های قابل سنجش (KPI) و تمرکز مطلق بر رشد پایدار کسب‌وکار.",
     processHeader: "فرآیند همکاری ما",
     processSteps: [
       {
         number: "۰۱",
-        title: "شناخت و استراتژی",
-        summary: "تحلیل دقیق بازار، مخاطب هدف و تدوین نقشه راه برند"
+        title: "کشف نیاز و استراتژی",
+        summary: "ممیزی وضعیت فعلی، تحلیل رقبا و تدوین نقشه راه فنی و تجاری با اهداف قابل اندازه‌گیری."
       },
       {
         number: "۰۲",
-        title: "طراحی و معماری",
-        summary: "خلق هویت بصری، تجربه کاربری و معماری فنی محصول"
+        title: "طراحی سیستم و معماری",
+        summary: "خلق سیستم هویت بصری، پروتوتایپ تجربه کاربری (UI/UX) و طراحی معماری مقیاس‌پذیر نرم‌افزار."
       },
       {
         number: "۰۳",
-        title: "توسعه و پیاده‌سازی",
-        summary: "مهندسی وب‌سایت و نرم‌افزار اختصاصی با استاندارد کیفی بالا"
+        title: "مهندسی و پیاده‌سازی",
+        summary: "توسعه نرم‌افزار و زیرساخت وب با کدنویسی تمیز، تست‌های کیفی چندلایه و تحویل مرحله‌به‌مرحله."
       },
       {
         number: "۰۴",
-        title: "انتشار و رشد",
-        summary: "مدیریت روابط عمومی، اجرای کمپین‌های دیجیتال و بهینه‌سازی مستمر"
+        title: "عرضه، اعتبارسازی و رشد",
+        summary: "ورود هدفمند به بازار از طریق روابط عمومی، اجرای کمپین‌های عملکردی و بهینه‌سازی مداوم نرخ تبدیل."
       }
     ],
-    projectsHeader: 'نمونه پروژه‌های منتخب',
+    projectsHeader: "نمونه پروژه‌های منتخب",
     prj1: "پورتفولیو آرمین امانی",
     prj2: "لندینگ پیج یک بازی ویدیویی",
     prj3: "دنبال کننده بازار کریپتو نکسوس",
@@ -149,57 +189,92 @@ export const content: Record<Lang, ContentDictionary> = {
       }
     ],
     getInTouch: "در تماس باشید",
-    phoneLabel: "تلفن",
-    emailLabel: "ایمیل",
-    creditsLabel: "شناسنامه",
+    contactEyebrow: "شروع همکاری",
+    contactHeadline: "آماده ارتقای برند و زیرساخت دیجیتال خود هستید؟",
+    contactSubtitle: "جزئیات پروژه خود را با ما در میان بگذارید؛ تیم استراتژی و فنی ویبیا ظرف کمتر از ۲۴ ساعت کاری برای هماهنگی جلسه معارفه با شما تماس می‌گیرد.",
+    contactSlaLabel: "زمان پاسخ‌گویی",
+    contactSla: "پاسخ‌گویی در کمتر از ۲۴ ساعت کاری",
+    whatsappGreeting: "سلام تیم ویبیا، مایل به هماهنگی برای مشاوره پروژه جدید هستم.",
+    contactForm: {
+      nameLabel: "نام و نام خانوادگی / نام شرکت",
+      namePlaceholder: "مثلاً: آرش رضایی — شرکت نوآوران",
+      contactLabel: "ایمیل یا شماره تماس (واتساپ)",
+      contactPlaceholder: "contact@company.com یا 0912...",
+      servicesLabel: "خدمت مورد نظر",
+      serviceChips: [
+        { id: "brand-product", label: "هویت بصری و طراحی" },
+        { id: "web-software", label: "نرم‌افزار و وب اختصاصی" },
+        { id: "public-relations", label: "روابط عمومی" },
+        { id: "digital-marketing", label: "دیجیتال مارکتینگ" },
+        { id: "salon-platform", label: "راهکار سالن زیبایی" }
+      ],
+      overviewLabel: "شرح کوتاه هدف یا چالش شما",
+      overviewPlaceholder: "به‌طور خلاصه درباره پروژه، زمان‌بندی یا هدف خود بنویسید...",
+      submitCta: "ارسال درخواست و رزرو جلسه",
+      successMessage: "درخواست شما ثبت شد. تیم ویبیا حداکثر تا ۲۴ ساعت کاری آینده با شما ارتباط می‌گیرد.",
+      sendViaWhatsApp: "ارسال فوری در واتساپ",
+      sendViaEmail: "ارسال با ایمیل",
+      newInquiry: "ثبت درخواست جدید",
+      errorNameRequired: "لطفاً نام خود یا نام شرکت را وارد کنید.",
+      errorContactInvalid: "لطفاً یک ایمیل معتبر یا شماره تماس (واتساپ) وارد کنید."
+    },
+    phoneLabel: "تماس و واتساپ",
+    emailLabel: "ایمیل سازمانی",
+    creditsLabel: "حقوق مالکیت",
     phoneValue: "+989964222821",
-    emailValue: "vibia.studio@gmail.com",
-    creditsValue: "© ۲۰۲۶ استودیو ویبیا. تمامی حقوق محفوظ است.",
+    phoneDisplay: "+98 996 422 2821",
+    emailValue: "hello@vibia.ir",
+    creditsValue: "© ۲۰۲۶ آژانس ویبیا (VIBIA). تمامی حقوق محفوظ است.",
     copied: "کپی شد",
   },
   ar: {
-    homeTitle: "نصنع هويات راسخة، برمجيات مخصصة ونمواً رقمياً مدروساً",
-    homeSubtitle: "في فيبيا، نوحّد الهوية البصرية وتصميم المنتجات مع تطوير الويب والبرمجيات المخصصة، وإدارة العلاقات العامة والتسويق الرقمي؛ لنمنح علامتك التجارية حضوراً متفرداً ومكانة رائدة في السوق.",
+    homeTitle: "هندسة العلامات التجارية، تطوير البرمجيات والنمو التجاري؛ تحت سقف واحد.",
+    homeSubtitle: "الشركات الطموحة لا ينبغي أن تفقد زخمها في إدارة موردين متفرقين. في فيبيا، نوحّد تصميم المنتجات، تطوير البرمجيات المخصصة، العلاقات العامة الاستراتيجية، والتسويق القائم على الأداء ضمن شريك تنفيذي واحد—لتعظيم سرعة الإنجاز، اتساق العلامة التجارية، والعائد على الاستثمار (ROI).",
+    heroPrimaryCta: "احجز جلسة استشارية",
+    heroSecondaryCta: "استكشف خدماتنا",
     navWorks: "خدماتنا",
-    navAbout: "عن الوكالة",
+    navAbout: "عن فيبيا",
     navContact: "تواصل معنا",
     navHome: "الرئيسية",
     backLabel: "رجوع",
     panelNavAriaLabel: "التنقل بين الأقسام",
-    salonPlansCta: "باقات منظومة صالونات التجميل",
-    salonPlansShortCta: "باقات صالونات التجميل",
+    salonPlansCta: "منصة إدارة صالونات التجميل",
+    salonPlansShortCta: "المنتجات الجاهزة: منصة إدارة صالونات التجميل",
     selectedProjects: "خدماتنا",
     viewProject: "استعراض",
-    requestConsultation: "طلب استشارة لهذه الخدمة",
+    deliverablesLabel: "المخرجات الرئيسية",
+    requestConsultation: "احجز جلسة استشارية",
     inquiryTopicLabel: "موضوع الاستشارة",
     callNow: "تواصل عبر واتساب",
+    whatsappNow: "واتساب مباشر",
     sendEmail: "إرسال بريد إلكتروني",
+    copyLabel: "نسخ",
     close: "إغلاق",
-    aboutTitle: "عن وكالتنا",
-    aboutBigTitle: "نجمع بين التصميم المتقن، والهندسة البرمجية، والتواصل الاستراتيجي لنموّ العلامات التجارية.",
-    aboutBioPara1: "فيبيا وكالة متعددة التخصصات تجمع بين الهوية البصرية وتصميم المنتجات، وتطوير الويب والبرمجيات المخصصة، وإدارة العلاقات العامة والتسويق الرقمي. نرافق الشركات والعلامات الطموحة من مرحلة صياغة الهوية وبناء المنتجات الرقمية حتى ترسيخ الحضور الإعلامي واستقطاب العملاء بنتائج ملموسة وقابلة للقياس.",
-    aboutBioPara2: "بفضل فريق متكامل من مصممي المنتجات، ومهندسي البرمجيات ذوي الخبرة، ومستشاري العلاقات العامة وخبراء التسويق الرقمي، نتولى كل مشروع من الفكرة الأولى حتى الإطلاق والتوسع المستدام بأعلى معايير الدقة والجودة.",
-    processHeader: "آلية عملنا",
+    aboutTitle: "عن فيبيا",
+    aboutBigTitle: "شريكك الاستراتيجي في نقطة التقاء التصميم، التقنية ونمو الأعمال.",
+    aboutBioPara1: "تواجه معظم الشركات في مرحلة التوسع العقبة ذاتها: الفجوة بين فرق التصميم والهندسة والتسويق؛ فتُبنى منتجات لا تعكس هوية العلامة، أو تُطلق حملات على بنية تقنية غير مؤهلة لتحويل العملاء. تأسست فيبيا لإنهاء هذه الفجوة.",
+    aboutBioPara2: "من خلال دمج التصميم المنهجي، الهندسة البرمجية المتقدمة، والاتصال الاستراتيجي، نقف إلى جانب القيادات التنفيذية منذ صياغة البنية الأولية للمنتج وحتى الاستحواذ على حصة السوق—بمنهجية شفافة، مؤشرات أداء واضحة (KPIs)، وتركيز مطلق على النمو المستدام.",
+    processHeader: "منهجية العمل",
     processSteps: [
       {
-        number: "01",
+        number: "٠١",
         title: "الاستكشاف والاستراتيجية",
-        summary: "دراسة معمّقة للسوق والجمهور المستهدف ورسم خارطة طريق العلامة."
+        summary: "تدقيق الوضع الراهن، تحليل المنافسين، ووضع خارطة طريق تقنية وتجارية مرتبطة بأهداف قابلة للقياس."
       },
       {
-        number: "02",
-        title: "التصميم والهندسة المعمارية",
-        summary: "ابتكار الهوية البصرية وتجربة المستخدم وبناء البنية التقنية للمنتج."
+        number: "٠٢",
+        title: "تصميم الأنظمة والمعمارية",
+        summary: "بناء أنظمة الهوية البصرية، النماذج التفاعلية لتجربة المستخدم (UI/UX)، وهندسة برمجية قابلة للتوسع طويل الأمد."
       },
       {
-        number: "03",
-        title: "التطوير والتنفيذ",
-        summary: "هندسة المواقع والبرمجيات المخصصة ومخرجات العلامة بأعلى معايير الإتقان."
+        number: "٠٣",
+        title: "الهندسة والتنفيذ",
+        summary: "تطوير برمجي متكامل بمعايير أمان عالية، كود برمجي نظيف، وضمان جودة متعدد المراحل مع تسليم مرحلي منضبط."
       },
       {
-        number: "04",
-        title: "الإطلاق والنمو",
-        summary: "إدارة العلاقات العامة وتنفيذ الحملات الرقمية وتحسين الأداء باستمرار."
+        number: "٠٤",
+        title: "الإطلاق، ترسيخ المكانة والنمو",
+        summary: "دخول مدروس إلى السوق عبر العلاقات العامة الموجهة، الحملات الأدائية، والتحسين المستمر لمعدلات التحويل."
       }
     ],
     projectsHeader: "أعمال مختارة",
@@ -227,12 +302,42 @@ export const content: Record<Lang, ContentDictionary> = {
       }
     ],
     getInTouch: "تواصل معنا",
-    phoneLabel: "واتساب",
-    emailLabel: "البريد الإلكتروني",
+    contactEyebrow: "ابدأ التعاون معنا",
+    contactHeadline: "هل أنت مستعد للارتقاء بعلامتك التجارية وبنيتك الرقمية؟",
+    contactSubtitle: "شاركنا نبذة عن أهداف مشروعك؛ سيقوم فريق الاستراتيجية والتطوير في فيبيا بمراجعة طلبك والتواصل معك خلال ٢٤ ساعة عمل.",
+    contactSlaLabel: "سرعة الاستجابة",
+    contactSla: "الرد خلال أقل من ٢٤ ساعة عمل",
+    whatsappGreeting: "مرحباً فريق فيبيا، أرغب في مناقشة مشروع جديد",
+    contactForm: {
+      nameLabel: "الاسم الكامل واسم الشركة",
+      namePlaceholder: "مثال: طارق المنصور — مجموعة الأفق",
+      contactLabel: "البريد الإلكتروني أو رقم الواتساب",
+      contactPlaceholder: "name@company.com",
+      servicesLabel: "الخدمة المطلوبة",
+      serviceChips: [
+        { id: "brand-product", label: "الهوية البصرية والتصميم" },
+        { id: "web-software", label: "البرمجيات والويب المخصص" },
+        { id: "public-relations", label: "العلاقات العامة" },
+        { id: "digital-marketing", label: "التسويق الرقمي" },
+        { id: "salon-platform", label: "منصة صالونات التجميل" }
+      ],
+      overviewLabel: "نبذة مختصرة عن المشروع",
+      overviewPlaceholder: "حدثنا بإيجاز عن أهدافك، نطاق العمل، أو الجدول الزمني المتوقع...",
+      submitCta: "إرسال الطلب وحجز جلسة استشارية",
+      successMessage: "تم استلام طلبك بنجاح. سيتواصل معك فريق فيبيا خلال ٢٤ ساعة عمل.",
+      sendViaWhatsApp: "إرسال فوري عبر واتساب",
+      sendViaEmail: "إرسال عبر البريد الإلكتروني",
+      newInquiry: "إرسال طلب جديد",
+      errorNameRequired: "يرجى إدخال الاسم الكامل أو اسم الشركة.",
+      errorContactInvalid: "يرجى إدخال بريد إلكتروني صحيح أو رقم واتساب."
+    },
+    phoneLabel: "واتساب والتواصل المباشر",
+    emailLabel: "البريد الرسمي",
     creditsLabel: "حقوق النشر",
     phoneValue: "+989197970536",
-    emailValue: "vibia.studio@gmail.com",
-    creditsValue: "© 2026 استوديو فيبيا. جميع الحقوق محفوظة.",
+    phoneDisplay: "+98 919 797 0536",
+    emailValue: "hello@vibia.ir",
+    creditsValue: "© ٢٠٢٦ وكالة فيبيا (VIBIA). جميع الحقوق محفوظة.",
     copied: "تم النسخ",
   }
 };
@@ -246,84 +351,148 @@ export const services: Service[] = [
       ar: 'الهوية البصرية وتصميم المنتجات'
     },
     category: {
-      en: 'Branding, Design Systems & Digital Product UI/UX',
+      en: 'Build market distinction and high-trust digital experiences that drive adoption and retention.',
+      fa: 'خلق تمایز در بازار و طراحی تجربه کاربری برای افزایش اعتماد و ماندگاری مشتری.',
+      ar: 'صناعة التميز في السوق وتصميم تجارب رقمية عالية الموثوقية تعزز اعتماد المنتج وولاء العملاء.'
+    },
+    modalSubtitle: {
+      en: 'Branding, Design Systems & UI/UX',
       fa: 'برندینگ، سیستم طراحی و تجربه کاربری (UI/UX)',
-      ar: 'العلامة التجارية، أنظمة التصميم وتجربة المستخدم (UI/UX)'
+      ar: 'بناء العلامة التجارية، أنظمة التصميم وتجربة المستخدم (UI/UX)'
     },
     description: {
-      en: 'We craft distinctive visual identities and cohesive product experiences built to stand out. From brand architecture, logotypes, and comprehensive visual guidelines to intuitive UI/UX design systems for digital products, we ensure every customer touchpoint feels intentional, memorable, and effortless.',
-      fa: 'ما هویت بصری متمایز و زبان طراحی یکپارچه‌ای برای برند شما خلق می‌کنیم؛ از طراحی لوگو، کتابچه هویت برند و سیستم‌های گرافیکی تا طراحی رابط و تجربه کاربری (UI/UX) محصولات دیجیتال. هدف ما خلق تجربه‌ای ماندگار، قابل اعتماد و کاربردی در تمامی نقاط تماس مخاطب با برند شماست.',
-      ar: 'نصمم هويات بصرية متفردة وتجارب منتجات رقمية متماسكة تمنح علامتك التجارية حضوراً لا يُنسى. بدءاً من هندسة العلامة التجارية وتصميم الشعار والأدلة البصرية الشاملة، وصولاً إلى أنظمة التصميم وواجهات وتجربة المستخدم (UI/UX)، نحرص على أن تكون كل نقطة تفاعل مع عملائك سلسة ومدروسة وذات أثر راسخ.'
+      en: "Design isn't decoration, it is the first trust filter your customers use to evaluate your business. We craft cohesive visual identities and scalable design systems so your brand and digital products feel authoritative, unified, and built to compete across every touchpoint.",
+      fa: 'طراحی فقط زیبایی ظاهری نیست؛ اولین فیلتر تصمیم‌گیری مشتری برای اعتماد به کسب‌وکار شماست. ما یک زبان بصری منسجم و سیستم طراحی مقیاس‌پذیر (Design System) می‌سازیم تا محصول و برند شما در تمام نقاط تماس—از وب‌سایت و اپلیکیشن تا اسناد سازمانی—حرفه‌ای، یکپارچه و آماده رقابت باشد.',
+      ar: 'التصميم ليس مجرد تجميل بصري؛ بل هو المعيار الأول الذي يبني عليه عملاؤك قرار الثقة في أعمالك. نصمم هويات بصرية متماسكة وأنظمة تصميم قابلة للتوسع (Design Systems) لتظهر علامتك ومنتجاتك الرقمية بمظهر احترافي موحّد وجاهز للمنافسة في كل نقطة تواصل.'
+    },
+    deliverables: {
+      en: 'Brand Strategy & Guidelines · Design Systems · UI/UX Design · Interactive Product Prototypes',
+      fa: 'استراتژی و کتابچه برند (Brand Book) · سیستم طراحی (Design System) · طراحی رابط و تجربه کاربری (UI/UX) · پروتوتایپ تعاملی محصول',
+      ar: 'استراتيجية ودليل الهوية البصرية · أنظمة التصميم (Design Systems) · تصميم واجهة وتجربة المستخدم (UI/UX) · النماذج التفاعلية للمنتجات'
+    },
+    ctaLabel: {
+      en: 'Request a Brand & Design Consultation',
+      fa: 'درخواست جلسه برندینگ و طراحی',
+      ar: 'اطلب استشارة الهوية والتصميم'
     },
     image: '/images/service-brand-product.jpg',
     bgHex: '#13172e',
     accentColor: '#4f46e5',
-    tags: ['VisualIdentity', 'ProductDesign', 'Branding', 'UI_UX', 'DesignSystem', 'ArtDirection']
+    tags: ['Brand Strategy', 'Visual Identity', 'Design System', 'UI/UX Design', 'Product Design'],
+    tagsAr: ['استراتيجية العلامة', 'الهوية البصرية', 'أنظمة التصميم', 'تجربة المستخدم UI/UX', 'تصميم المنتجات']
   },
   {
     id: 'web-software',
     title: {
-      en: 'Web & Custom Software Development',
-      fa: 'توسعه وب و نرم‌افزار اختصاصی',
+      en: 'Custom Web & Software Engineering',
+      fa: 'مهندسی وب و نرم‌افزار اختصاصی',
       ar: 'تطوير الويب والبرمجيات المخصصة'
     },
     category: {
-      en: 'High-Performance Websites, Web Apps & Tailored Platforms',
-      fa: 'وب‌سایت‌های مدرن، وب‌اپلیکیشن و سامانه‌های سفارشی',
-      ar: 'مواقع عصرية، تطبيقات ويب ومنظومات برمجية حسب الطلب'
+      en: 'Architect scalable platforms, web applications, and operational systems tailored to your business model.',
+      fa: 'ساخت پلتفرم‌های مقیاس‌پذیر، وب‌اپلیکیشن‌ها و سامانه‌های عملیاتی متناسب با مدل کسب‌وکار شما.',
+      ar: 'بناء منصات قابلة للتوسع، تطبيقات ويب، وأنظمة تشغيلية مصممة خصيصاً وفق نموذج عملك.'
+    },
+    modalSubtitle: {
+      en: 'Web Platforms, Custom Applications & Enterprise Systems',
+      fa: 'پلتفرم‌های وب، وب‌اپلیکیشن و سامانه‌های سازمانی',
+      ar: 'المنصات المؤسسية، تطبيقات الويب والأنظمة المخصصة'
     },
     description: {
-      en: 'We engineer fast, secure, and scalable websites, web applications, and bespoke software platforms tailored to your exact business workflows. Whether launching a flagship brand website or building custom operational software from the ground up, we deliver clean architecture built for long-term growth.',
-      fa: 'وب‌سایت‌ها، وب‌اپلیکیشن‌ها و نرم‌افزارهای اختصاصی شما را با معماری مقیاس‌پذیر، سرعت بالا و امنیت استاندارد مهندسی می‌کنیم. چه به دنبال یک وب‌سایت معرفی برند حرفه‌ای باشید و چه یک سامانه اختصاصی برای مدیریت فرآیندهای کسب‌وکار، راهکاری پایدار و منطبق بر نیاز واقعی شما پیاده‌سازی می‌کنیم.',
-      ar: 'نهندس مواقع إلكترونية وتطبيقات ويب وبرمجيات مخصصة فائقة السرعة والأمان، مصممة خصيصاً لتتوافق مع سير عملك وأهداف نموّك. سواء كنت تطلق موقعاً تعريفياً رائداً لعلامتك أو تبني منظومة تشغيلية متكاملة من الصفر، نقدم بنية برمجية نظيفة وقابلة للتوسع على المدى الطويل.'
+      en: 'Your technology stack should accelerate growth, not constrain it. We engineer corporate websites, full-stack web applications, and bespoke operational software with modern architecture, high performance, and enterprise-grade security, built to scale seamlessly alongside your users and operations.',
+      fa: 'زیرساخت نرم‌افزاری نباید مانع رشد کسب‌وکار شود. ما وب‌سایت‌های سازمانی، وب‌اپلیکیشن‌ها و سامانه‌های اختصاصی مدیریت فرآیند را با معماری مدرن، سرعت بارگذاری بالا و امنیت استاندارد توسعه می‌دهیم تا سیستم شما بدون افت کیفیت همگام با افزایش کاربران و تراکنش‌ها مقیاس‌پذیر بماند.',
+      ar: 'يجب أن تكون البنية التقنية محركاً لتسريع نموك لا عائقاً أمامه. نطوّر المواقع المؤسسية، تطبيقات الويب المتكاملة، والأنظمة التشغيلية المخصصة بمعمارية حديثة، أداء فائق، ومعايير أمان مؤسسية—مصممة للتوسع بسلاسة مع نمو مستخدميك وعملياتك.'
+    },
+    deliverables: {
+      en: 'Multilingual Corporate Platforms · Custom Full-Stack Web Apps · Management Dashboards & Automation · API Integration & Technical Support',
+      fa: 'وب‌سایت‌های سازمانی و چندزبانه · وب‌اپلیکیشن‌های اختصاصی (Full-Stack) · داشبوردهای مدیریتی و اتوماسیون · یکپارچه‌سازی API و پشتیبانی فنی',
+      ar: 'مواقع مؤسسية متعددة اللغات · تطبيقات ويب متكاملة (Full-Stack) · لوحات تحكم إدارية وأتمتة · ربط الأنظمة (API) والدعم التقني'
+    },
+    ctaLabel: {
+      en: 'Request Technical Scope & Estimate',
+      fa: 'بررسی فنی و برآورد پروژه',
+      ar: 'اطلب دراسة تقنية وتقديراً للمشروع'
     },
     image: '/images/service-web-software.jpg',
     bgHex: '#0b1120',
     accentColor: '#38bdf8',
-    tags: ['WebDevelopment', 'CustomSoftware', 'WebApps', 'FullStack', 'ScalableArchitecture', 'CleanCode']
+    tags: ['Custom Software', 'Full-Stack Web Apps', 'Scalable Architecture', 'Enterprise Platforms', 'API Integration'],
+    tagsAr: ['برمجيات مخصصة', 'تطبيقات ويب متكاملة', 'معمارية قابلة للتوسع', 'منصات مؤسسية', 'تكامل API']
   },
   {
     id: 'public-relations',
     title: {
-      en: 'Public Relations Management',
-      fa: 'مدیریت روابط عمومی',
-      ar: 'إدارة العلاقات العامة'
+      en: 'Public Relations & Strategic Communications',
+      fa: 'روابط عمومی و ارتباطات استراتژیک',
+      ar: 'العلاقات العامة والاتصال الاستراتيجي'
     },
     category: {
-      en: 'Media Relations, Brand Reputation & Strategic Communications',
+      en: 'Shape market perception, secure high-impact media visibility, and safeguard brand equity under pressure.',
+      fa: 'مدیریت اعتبار برند، جایگاه‌سازی در رسانه‌های کلیدی و هدایت ارتباطات در شرایط حساس.',
+      ar: 'توجيه الصورة الذهنية، تعزيز الحضور الإعلامي المؤثر، وحماية سمعة العلامة التجارية في مختلف الظروف.'
+    },
+    modalSubtitle: {
+      en: 'Media Relations, Reputation Management & Brand Strategy',
       fa: 'ارتباطات رسانه‌ای، مدیریت اعتبار و استراتژی برند',
-      ar: 'التواصل الإعلامي، إدارة السمعة وبناء الحضور المؤسسي'
+      ar: 'العلاقات الإعلامية، إدارة السمعة واستراتيجية العلامة'
     },
     description: {
-      en: 'We shape and safeguard your public reputation through deliberate, high-trust communication. From strategic messaging, press coverage, and executive positioning to stakeholder engagement and crisis preparedness, we help your brand earn lasting credibility and authoritative media presence.',
-      fa: 'تصویر عمومی و اعتبار برند شما را به‌صورت هدفمند مدیریت و تقویت می‌کنیم. از تدوین استراتژی ارتباطات و تنظیم بیانیه‌های خبری تا تعامل مؤثر با رسانه‌ها، مدیریت بحران و ایجاد جایگاه معتبر در ذهن مخاطبان و ذی‌نفعان، صدای برند شما را حرفه‌ای و اثرگذار به گوش بازار می‌رسانیم.',
-      ar: 'نبني سمعة علامتك التجارية ونحميها عبر تواصل استراتيجي موثوق وهادف. من صياغة الرسائل المؤسسية والبيانات الصحفية وبناء العلاقات مع وسائل الإعلام، إلى إدارة الأزمات وتعزيز التموضع القيادي، نرسّخ مصداقية علامتك ونوصل صوتها باحترافية وتأثير حقيقي.'
+      en: "Reputation is a company's highest-leverage asset in enterprise sales, partnerships, and market expansion. We structure your brand narrative and execute targeted media outreach, press releases, and executive positioning, establishing industry authority while protecting your brand in critical moments.",
+      fa: 'اعتبار برند بزرگ‌ترین دارایی یک کسب‌وکار در مذاکرات، جذب سرمایه و اعتماد بازار است. ما روایت برند شما را ساختارمند می‌کنیم و از طریق ارتباطات رسانه‌ای هدفمند، رپورتاژ و بیانیه‌های رسمی، جایگاه شما را به‌عنوان مرجع معتبر صنعت تثبیت کرده و از شهرت برند در برابر بحران‌ها محافظت می‌کنیم.',
+      ar: 'سمعة العلامة التجارية هي الأصل الأعلى قيمة في الصفقات الكبرى، الشراكات، والتوسع في الأسواق. نصيغ سردية علامتك بهيكلة احترافية، وندير التواصل الإعلامي، البيانات الصحفية، وتموضع القيادات—لترسيخ مكانتك كمرجع موثوق في قطاعك وحماية سمعتك في الأوقات الحرجة.'
+    },
+    deliverables: {
+      en: 'Communications Strategy & Messaging · Media Relations & Press Releases · Executive & Brand Positioning · Crisis Communication Protocols',
+      fa: 'استراتژی ارتباطات و پیام‌های کلیدی · تعامل با رسانه‌ها و بیانیه‌های خبری · مدیریت اعتبار مدیران و برند · پروتکل مدیریت بحران',
+      ar: 'استراتيجية الاتصال والرسائل المحورية · العلاقات الإعلامية والبيانات الصحفية · إدارة سمعة العلامة والقيادات · بروتوكولات إدارة الأزمات'
+    },
+    ctaLabel: {
+      en: 'Discuss Your Communications Strategy',
+      fa: 'مشاوره استراتژی ارتباطات',
+      ar: 'ناقش استراتيجية الاتصال لعلامتك'
     },
     image: '/images/service-public-relations.jpg',
     bgHex: '#23141c',
     accentColor: '#d97757',
-    tags: ['PublicRelations', 'MediaStrategy', 'BrandReputation', 'CorporateComms', 'PressRelations', 'CrisisManagement']
+    tags: ['Public Relations', 'Corporate Comms', 'Media Strategy', 'Brand Reputation', 'Crisis Management'],
+    tagsAr: ['العلاقات العامة', 'الاتصال المؤسسي', 'الاستراتيجية الإعلامية', 'إدارة السمعة', 'إدارة الأزمات']
   },
   {
     id: 'digital-marketing',
     title: {
-      en: 'Digital Marketing',
-      fa: 'دیجیتال مارکتینگ',
-      ar: 'التسويق الرقمي'
+      en: 'Digital Marketing & Performance Growth',
+      fa: 'دیجیتال مارکتینگ و رشد داده‌محور',
+      ar: 'التسويق الرقمي والنمو القائم على البيانات'
     },
     category: {
-      en: 'Performance Campaigns, SEO, Content & Growth Marketing',
-      fa: 'کمپین‌های تبلیغاتی، سئو، محتوا و بازاریابی عملکردی',
-      ar: 'الحملات الإعلانية، تحسين محركات البحث (SEO)، المحتوى وتسويق الأداء'
+      en: 'Build data-backed acquisition engines through technical SEO, targeted campaigns, and ROI-focused funnels.',
+      fa: 'طراحی قیف‌های جذب مشتری، سئو و کمپین‌های عملکردی با تمرکز بر بازگشت سرمایه (ROI).',
+      ar: 'بناء محركات استحواذ عملاء مدعومة بالبيانات عبر تحسين محركات البحث (SEO) والحملات الموجهة لتعظيم العائد.'
+    },
+    modalSubtitle: {
+      en: 'Performance Campaigns, SEO, Content & Conversion',
+      fa: 'کمپین‌های عملکردی، سئو، محتوا و نرخ تبدیل',
+      ar: 'الحملات الأدائية، تحسين محركات البحث (SEO)، المحتوى والتحويل'
     },
     description: {
-      en: 'We design and execute data-driven digital marketing strategies that turn attention into measurable revenue. Spanning search engine optimization (SEO), targeted paid media, content marketing, and conversion rate optimization, we build repeatable acquisition engines that accelerate sustainable growth.',
-      fa: 'با تکیه بر تحلیل داده و شناخت دقیق رفتار مخاطب، کمپین‌های یکپارچه دیجیتال مارکتینگ را برای جذب مشتری و افزایش فروش طراحی و اجرا می‌کنیم. از بهینه‌سازی موتورهای جستجو (SEO) و بازاریابی محتوایی تا مدیریت تبلیغات هدفمند و بهینه‌سازی نرخ تبدیل، رشد برند شما را شفاف و قابل سنجش می‌سازیم.',
-      ar: 'نصمم وننفّذ استراتيجيات تسويق رقمي قائمة على البيانات تحوّل الانتباه إلى عوائد ملموسة ومستدامة. بدءاً من تحسين محركات البحث (SEO) وتسويق المحتوى، وصولاً إلى الحملات الإعلانية الموجهة وتحسين معدلات التحويل، نؤسس منظومة نمو واضحة وفعالة لاستقطاب العملاء ومضاعفة المبيعات.'
+      en: 'Marketing spend only matters when it translates into qualified pipeline and revenue. Rather than running disconnected campaigns, we engineer measurable customer acquisition systems, combining technical SEO, strategic content, performance advertising, and conversion optimization with transparent ROI reporting.',
+      fa: 'بودجه بازاریابی زمانی ارزشمند است که مستقیماً به سرنخ فروش (Lead) و درآمد تبدیل شود. ما به‌جای کمپین‌های پراکنده، یک سیستم جذب مشتری مبتنی بر داده می‌سازیم؛ از بهینه‌سازی سئو و تولید محتوای تخصصی تا تبلیغات عملکردی و اصلاح قیف فروش، با گزارش‌دهی شفاف از هزینه جذب هر مشتری.',
+      ar: 'لا قيمة لميزانية التسويق إلا عندما تتحول إلى عملاء محتملين مؤهلين وإيرادات فعلية. بدلاً من الحملات المتفرقة، نبني أنظمة استحواذ عملاء قابلة للقياس—تجمع بين تحسين محركات البحث التقني (SEO)، المحتوى الاستراتيجي، الإعلانات الأدائية، وتحسين معدلات التحويل مع تقارير شفافة للعائد على الاستثمار (ROI).'
+    },
+    deliverables: {
+      en: 'Technical & Content SEO · Performance Ad Campaigns · Conversion Rate Optimization (CRO) · Analytics Dashboards & ROI Reporting',
+      fa: 'سئو فنی و محتوایی (SEO) · کمپین‌های تبلیغات عملکردی (Performance) · بهینه‌سازی نرخ تبدیل (CRO) · داشبورد تحلیل داده و گزارش ROI',
+      ar: 'تحسين محركات البحث (SEO) التقني والمحتوى · حملات التسويق بالأداء · تحسين معدل التحويل (CRO) · لوحات تحليل البيانات وتقارير العائد'
+    },
+    ctaLabel: {
+      en: 'Request a Growth Audit',
+      fa: 'درخواست تحلیل و برنامه رشد',
+      ar: 'اطلب تدقيقاً وخطة للنمو'
     },
     image: '/images/service-digital-marketing.jpg',
     bgHex: '#06231f',
     accentColor: '#10b981',
-    tags: ['DigitalMarketing', 'PerformanceMarketing', 'SEO', 'ContentStrategy', 'GrowthMarketing', 'ConversionOptimization']
+    tags: ['Performance Marketing', 'Technical SEO', 'Growth Strategy', 'Conversion Optimization', 'Data Analytics'],
+    tagsAr: ['التسويق بالأداء', 'SEO تقني', 'استراتيجيات النمو', 'تحسين التحويل', 'تحليل البيانات']
   }
 ];

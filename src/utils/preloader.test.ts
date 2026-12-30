@@ -53,25 +53,25 @@ test('shouldShowPreloader and markPreloaderSeen degrade gracefully when storage 
 });
 
 test('buildConsultationMailto returns plain mailto without service and localized subject with service', () => {
-  assert.equal(buildConsultationMailto('vibia.studio@gmail.com'), 'mailto:vibia.studio@gmail.com');
-  assert.equal(buildConsultationMailto('vibia.studio@gmail.com', null), 'mailto:vibia.studio@gmail.com');
+  assert.equal(buildConsultationMailto('hello@vibia.ir'), 'mailto:hello@vibia.ir');
+  assert.equal(buildConsultationMailto('hello@vibia.ir', null), 'mailto:hello@vibia.ir');
 
-  const withServiceFa = buildConsultationMailto('vibia.studio@gmail.com', 'دیجیتال مارکتینگ', 'fa');
+  const withServiceFa = buildConsultationMailto('hello@vibia.ir', 'دیجیتال مارکتینگ', 'fa');
   assert.equal(
     decodeURIComponent(withServiceFa.split('?subject=')[1]),
     'درخواست مشاوره — دیجیتال مارکتینگ'
   );
 
-  const withServiceAr = buildConsultationMailto('vibia.studio@gmail.com', 'التسويق الرقمي', 'ar');
+  const withServiceAr = buildConsultationMailto('hello@vibia.ir', 'التسويق الرقمي', 'ar');
   assert.equal(
     decodeURIComponent(withServiceAr.split('?subject=')[1]),
     'طلب استشارة — التسويق الرقمي'
   );
 
-  const withServiceEn = buildConsultationMailto('vibia.studio@gmail.com', 'Digital Marketing', 'en');
+  const withServiceEn = buildConsultationMailto('hello@vibia.ir', 'Digital Marketing', 'en');
   assert.equal(
     decodeURIComponent(withServiceEn.split('?subject=')[1]),
-    'Consultation Request — Digital Marketing'
+    'Consultation Request, Digital Marketing'
   );
 });
 

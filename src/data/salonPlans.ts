@@ -139,7 +139,7 @@ export const salonPlansContent = {
     breadcrumbLabel: 'Beauty Salon Solution',
     shareLinkTitle: 'Share link',
     freeDemoCta: 'Free Demo',
-    heroKicker: 'Beyond Web Design — The Intelligent Operating System for Your Salon',
+    heroKicker: 'Beyond Web Design, The Intelligent Operating System for Your Salon',
     heroTitle: 'All-in-One Beauty Salon Solution: Booking, CRM & Management',
     heroSubtitle:
       'At VIBIA, we do not just design websites; we deliver end-to-end digital infrastructure covering online appointments, SMS automation, staff management, customer retention, and accounting.',

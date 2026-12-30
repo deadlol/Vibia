@@ -83,10 +83,12 @@ test('Arabic static route metadata, JSON-LD, and noscript HTML have zero Persian
   }
 });
 
-test('public/llms.txt exists and stays synchronized with current pricing and contact numbers', () => {
+test('public/llms.txt exists and stays synchronized with current pricing, corporate email, and contact numbers', () => {
   const llmsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public', 'llms.txt'), 'utf8');
-  assert.equal(llmsTxt.includes('+989197970536'), true);
-  assert.equal(llmsTxt.includes('+989964222821'), true);
+  assert.equal(llmsTxt.includes('+98 919 797 0536') || llmsTxt.includes('+989197970536'), true);
+  assert.equal(llmsTxt.includes('+98 996 422 2821') || llmsTxt.includes('+989964222821'), true);
+  assert.equal(llmsTxt.includes('hello@vibia.ir'), true);
+  assert.equal(llmsTxt.includes('vibia.studio@gmail.com'), false);
   assert.equal(llmsTxt.includes('+447547643679'), false);
   assert.equal(llmsTxt.includes('$1,000'), true);
   assert.equal(llmsTxt.includes('۶۰,۰۰۰,۰۰۰'), true);

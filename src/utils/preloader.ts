@@ -51,7 +51,8 @@ export function buildConsultationMailto(
       : lang === 'en'
         ? 'Consultation Request'
         : 'درخواست مشاوره';
-  const subject = encodeURIComponent(`${prefix} — ${serviceTitle}`);
+  const separator = lang === 'en' ? ', ' : ' — ';
+  const subject = encodeURIComponent(`${prefix}${separator}${serviceTitle}`);
   return `mailto:${email}?subject=${subject}`;
 }
 
